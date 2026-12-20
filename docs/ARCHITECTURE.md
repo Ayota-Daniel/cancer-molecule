@@ -85,6 +85,12 @@ The 3D scenes are loaded lazily (`src/scenes/lazy3d.ts`): three.js (about 140 KB
 
 *Rejected:* react-three-fiber (a rewrite of the builders for no readability gain); one shared renderer (complexity not needed at 2 viewers per lesson).
 
+### Shared scenes and the 3D chain (phase 3)
+
+- `SignalingRelayScene` (`src/scenes/ch1/shared/`) is the KRAS relay of lessons 6 and 7. `mode.stuck` switches between the normal relay (a growth factor starts one signal: KRAS ON, RAF → MEK → ERK, then GAP switches KRAS OFF) and the stuck loop (a timeline that restarts itself in `onComplete`, GAP bouncing off). Its words are written once, in `src/content/fr/ch1/shared.ts`.
+- `buildChain` (`src/three/chain.ts`) draws a protein as 30 beads with three shapes (stretched, helix, globule); `morph(shape, bag)` moves the beads through the scene's bag and the links follow on every frame. `FoldScene` builds it once per viewer.
+- Scenes that must update the page before animating it (puzzle pieces, quiz cards, mutation lab) call `flushSync` **only after a click**: React forbids it while it runs effects, so on entering a step they use a plain state update.
+
 ## 6. Step text
 
 `StepText` renders the title, the Markdown body, the "À toi de jouer" and "À retenir" boxes and the step's sources.

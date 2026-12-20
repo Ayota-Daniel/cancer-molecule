@@ -1,7 +1,7 @@
 # Project state
 
 Memory of the project. Read at the start of every session; update at the end of every phase.
-Last update: 2026-12-20, end of phase 2 (branch `phase-2-lessons-2-4`, started from `phase-1-engine` because phase 1 was not merged yet).
+Last update: 2026-12-20, end of phase 3 (branch `phase-3-lessons-5-8`, started from `phase-2-lessons-2-4`; phases 1 and 2 are not merged yet).
 
 ## DECIDED
 
@@ -20,7 +20,8 @@ Last update: 2026-12-20, end of phase 2 (branch `phase-2-lessons-2-4`, started f
 - **Router transitions off** (`useTransitions={false}`).
 - **English:** `/en/...` redirects to the same step in French until English content exists (phase 5).
 - **Fonts:** self-hosted with `@fontsource`.
-- **Unported lessons** (5–8) appear in the lesson bar and show a "port in progress" notice.
+- **Shared KRAS relay:** one `SignalingRelayScene` for lessons 6 and 7, `mode.stuck` (phase 3).
+- **Language-specific scene data is content:** amino-acid names (`src/content/fr/aminoAcids.ts`), the "TON AMI VIT ICI" sentence and its words, quiz questions.
 - **Per-step sources line** under the step text, in addition to the footer list.
 - **Prototype behaviours kept on purpose:** "Previous" from a lesson's first step goes to the *first* step of the previous lesson; the stage has `aria-live="polite"`.
 
@@ -35,8 +36,18 @@ Last update: 2026-12-20, end of phase 2 (branch `phase-2-lessons-2-4`, started f
   - `Figures` shared component; lazy loading of 3D scenes; sources confirmed on their pages attached to steps.
   - Small deviation from the prototype: in the packing scene the pressed level button now follows the animation (the prototype pressed the last level as soon as the sequence started). The prototype's unused `paint` and `start` options of the molecule scene were not ported.
 
+- Phase 3:
+  - `buildChain` (3D bead chain) and `FoldScene` (lazy), `SignalingRelayScene` (shared, stuck mode).
+  - Lesson 5 "Du gène à la protéine": 6 steps (gene, transcription, splicing, codon wheel, ribosome, expression). The wheel and the ribosome translate with `src/genetics`.
+  - Lesson 6 "Les protéines": 6 steps (3D amino acids, peptide bond, 3D folding ×2, enzyme, relay).
+  - Lesson 7 "Les mutations": 7 steps (sentence, effects classified by `src/genetics`, causes, repair, KRAS codon 12 lab, stuck relay, accumulation).
+  - Lesson 8 "Bilan et quiz": recap and 12-question quiz. **Chapter 1 is complete (44 steps)**; the "port in progress" placeholders are removed.
+  - 9 more verified sources for lessons 5–8; ClinVar and Frontiers 2019 now cited by the KRAS lab.
+  - Small fixes of prototype defects (invisible to the learner except the first two): exon labels and tRNA letters get their intended `lbl2` style (a duplicated `class` attribute dropped it); repair enzymes no longer pile up when the repair step is re-entered; the enzyme pocket resets with its button; the codon of the effects scene resets on each visit, as in the prototype.
+
 ## VERIFIED
 
+- Phase 3: `npm run build` passes; `npm test` 157 tests pass (verbatim French text of all 8 lessons included); `npm run test:e2e` 10/10 on desktop and phone over all 44 steps. Every lesson 5–8 scene captured with Playwright, no console error (a dev-only `flushSync` error in the KRAS lab was found this way and fixed). Lesson 7 interactions and the full quiz played by script (insertion, nonsense, G12D, G12V cells growing, silent reset, repair broken, inherited timeline, 11/12 final score, restart). Prototype vs port captures of 7 key scenes: identical.
 - `npm run build` passes. First load 140.6 KB gzipped; three.js chunk 140.7 KB, loaded on the first 3D step (before lazy loading: 286.5 KB).
 - `npm test`: 132 tests pass, including the verbatim French text of lessons 1–4 against the prototype and the molecule coordinates against `mols.js`.
 - `npm run test:e2e`: 10 tests pass (5 × desktop 1280 px and phone 360 px): every step of lessons 1–4 and the 4 placeholders via "Suivant" and by URL, no console error, no horizontal overflow, every 3D step draws a canvas, arrow keys, redirects, and 12 back-and-forth switches between 3D lessons without exceeding the WebGL context limit. That last test was checked by disabling disposal on purpose: it fails with "Too many active WebGL contexts", then passes again once restored.
@@ -77,6 +88,11 @@ Every source below was read on its page; the step that shows the number cites it
 
 The Weizmann Institute page (prototype source) was removed: it no longer loads (expired TLS certificate). Sender & Milo 2021 replaces it.
 
+### Lessons 5–8: sources (phase 3)
+
+All numbers of lessons 5–8 were found on a source page: ≈ 20 000 genes and < 2 % (genome.gov), KRAS on chromosome 12 (MedlinePlus), ≈ 190 amino acids = 189 and KRAS4A/4B (UniProt P01116, sequence start MTEYKLVVVGAGG matches the course), titin > 30 000 = 34 350 (UniProt), 64 / 61 / 3 codons and AUG (OpenStax), 20 amino acids, 3.6 per helix turn, hemoglobin 4 chains (OpenStax), "millions de fois" (OpenStax organic chemistry), codons 12, 13, 61 and the G12 substitutions A, C, D, R, S, V (Frontiers 2019), G12V = c.35G>T (ClinVar), BRCA1/2 (NCI), sotorasib 2021 for KRAS G12C (NCI). No text change proposed.
+Not sourced, qualitative: "p53, la gardienne du génome" (a nickname), "des milliards de cellules" in a tumour (lesson 7, step 7).
+
 ### Content changes (approved by the owner and applied in phase 2)
 
 All listed in `src/content/approvedTextChanges.ts` with their reasons; the verbatim test applies them to the prototype's text, so any other difference still fails.
@@ -97,6 +113,8 @@ All listed in `src/content/approvedTextChanges.ts` with their reasons; the verba
 
 ### Other
 
-- Not merged: `phase-1-engine` and `phase-2-lessons-2-4` wait for the owner's review. No GitHub remote, so no pull request. Not deployed to Vercel.
+- Not merged: `phase-1-engine`, `phase-2-lessons-2-4` and `phase-3-lessons-5-8` wait for the owner's review (merge in that order).
+- The brief says chapter 1 has 45 steps; the prototype has 44 (5 + 6 + 6 + 6 + 6 + 6 + 7 + 2), and the port follows the prototype.
+- The smoke test runs the production build, where React does not report dev-only mistakes (such as `flushSync` during an effect). Proposal: also run it once against the dev server in phase 4. No GitHub remote, so no pull request. Not deployed to Vercel.
 - The keyboard test waits 200 ms after the first render (React attaches the listener just after it).
 - The smoke suite takes about 1.2 minutes (WebGL test ≈ 40 s per width).
