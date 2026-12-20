@@ -13,4 +13,5 @@ export const uiEn: UiStrings = {
   sourcesTitle: 'Sources',
   stepSourcesLabel: 'Sources for this step:',
   pendingLesson: 'This lesson is being ported from the prototype.',
+  noWebGl: '3D cannot be shown on this device.',
 };

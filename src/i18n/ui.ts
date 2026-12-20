@@ -16,6 +16,7 @@ export interface UiStrings {
   sourcesTitle: string;
   stepSourcesLabel: string;
   pendingLesson: string;
+  noWebGl: string;
 }
 
 const UI: Record<Locale, UiStrings> = {
