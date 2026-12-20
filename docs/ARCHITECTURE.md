@@ -71,7 +71,21 @@ React's StrictMode runs effects twice in development, which checks that every en
 
 *Rejected:* `@gsap/react`'s `useGSAP`, which only covers tweens; this course also needs timers and ticker callbacks cleaned up the same way.
 
-## 5. Step text
+## 5. 3D
+
+`<Viewer3D>` (`src/three/Viewer3D.tsx`) owns one three.js viewer (`src/three/viewer.ts`): renderer, camera, lights, orbit controls, resize observer.
+It creates them in a layout effect, so the handle exists before the parent scene's enter runs (React runs a child's effects before its parent's), and disposes everything on unmount, including the WebGL context (`forceContextLoss`): browsers allow only about 16 live contexts.
+The render loop runs only while `active`.
+
+Scenes draw through builders: `buildMolecule` (ball-and-stick from the RDKit coordinates in `molecules.ts`, with `highlight(group)`) and `buildHelix` (procedural B-DNA, to scale).
+`MoleculeScene` is the shared 3D scene of lessons 2, 3, 4 (and later 6): the mode lists molecule keys and group colours, the labels give each molecule and group its button text and note.
+
+three.js r187 uses its default colour management; light intensities are the prototype's multiplied by π (physical lights since r155).
+The 3D scenes are loaded lazily (`src/scenes/lazy3d.ts`): three.js (about 140 KB gzipped) is downloaded the first time a 3D step is shown.
+
+*Rejected:* react-three-fiber (a rewrite of the builders for no readability gain); one shared renderer (complexity not needed at 2 viewers per lesson).
+
+## 6. Step text
 
 `StepText` renders the title, the Markdown body, the "À toi de jouer" and "À retenir" boxes and the step's sources.
 On every step change the blocks slide in: from the right when going forward, from the left when going back (0.45 s, stagger 0.06 s, prototype values).
@@ -79,18 +93,18 @@ On every step change the blocks slide in: from the right when going forward, fro
 The Markdown renderer (`src/markdown/`) supports only what the texts use: paragraphs, `**bold**`, `*italic*`, `- ` and `1. ` lists.
 It builds React elements and never interprets HTML.
 
-## 6. Reduced motion
+## 7. Reduced motion
 
 `src/animation/reducedMotion.ts` reads `prefers-reduced-motion` once, like the prototype.
 Scenes use `reduceMotion` to set durations to 0 or jump timelines to the end; the engine skips text and scene transitions.
 `global.css` also disables CSS transitions and animations.
 
-## 7. Progress
+## 8. Progress
 
 `src/engine/progress.ts` keeps the steps already opened in `localStorage` (key `mc-seen-v2`, entries `ch1/cancer/0`).
 They colour the step dots (`seen`) and mark finished lessons in the lesson bar (`done`).
 
-## 8. Tests
+## 9. Tests
 
 - `npm test` (Vitest): genetic code and mutation classification, Markdown, route resolution and next/previous, content consistency and verbatim French text.
-- `npm run test:e2e` (Playwright, production build): every step of every lesson, reached with "Suivant" and by direct URL, at 1280 px and 360 px wide. It fails on any console error, uncaught exception or element sticking out horizontally. It also tests arrow keys and redirects.
+- `npm run test:e2e` (Playwright, production build): every step of every lesson, reached with "Suivant" and by direct URL, at 1280 px and 360 px wide. It fails on any console error, uncaught exception or element sticking out horizontally. It also tests arrow keys and redirects, checks that every 3D step really draws a canvas, and that switching 12 times between 3D lessons never exceeds the browser's WebGL context limit.
