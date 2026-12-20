@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molécules du cancer</title>
+<meta name="claude:search" content="Cours interactif pour débutants sur les bases moléculaires du cancer, chapitre 1 : de l'atome à la protéine. Chaque leçon avance étape par étape avec des scènes animées et des molécules en 3D à faire tourner : atomes et liaisons, eau et familles de molécules, double hélice d'ADN, transcription et traduction, repliement des protéines, mutations de KRAS, puis un quiz. Ressemble à un manuel de biologie interactif ou à une explorable explanation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#141726,#eceef6);--mut:light-dark(#4b516a,#a9b0c7);--pan:light-dark(#eef1fa,#161b2e);--pan2:light-dark(#ffffff,#1f2542);--line:light-dark(#d3d9ea,#2d3456);--co:light-dark(#1b3db4,#7d97ff);--band:light-dark(#1b3db4,#14256b);--acc:light-dark(#d10f58,#ff4f8e);--A:#1f9a57;--T:#e07a00;--G:#7a4cc2;--C:#1c7ed6;--ok:light-dark(#137a43,#4fd18b);--cell:light-dark(#fde7ef,#3a2131);--water:light-dark(#d6e6ff,#1c2c55);--bad:light-dark(#ffc9da,#5a1c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--co)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff}
+.brand{font:600 16px Outfit,sans-serif;opacity:.85;margin-bottom:8px}
+.top h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;opacity:.9}
+nav.lessons{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.lessons .row{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--mut);font:500 15px Outfit,sans-serif;white-space:nowrap}
+.chip b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pan);color:var(--ink);font-size:13px}
+.chip.on{background:var(--pan);color:var(--ink)}
+.chip.on b{background:var(--co);color:#fff}
+.chip.done b{background:var(--ok);color:#fff}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div class="brand">Molécules du cancer · Chapitre 1</div>
+    <h1>De l’atome à la protéine</h1>
+    <p>Huit leçons, chacune découpée en étapes. Avance avec les flèches ou le bouton « Suivant », et manipule chaque scène.</p>
+  </div>
+</header>
+<nav class="lessons scroll" aria-label="Leçons"><div class="row" id="nav"></div></nav>
+
+<style>
+.lesson{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(min-width:901px){#stagewrap{position:sticky;top:76px}}
+@media(max-width:900px){.lesson{grid-template-columns:minmax(0,1fr)}#stage{min-height:0}}
+#stage{background:var(--pan);border-radius:20px;padding:clamp(12px,2vw,22px);min-height:360px;position:relative;overflow:hidden}
+#stage svg{display:block;width:100%;height:auto;overflow:hidden}
+.layer{display:none}
+.layer.on{display:block}
+.kick{font:600 15px Outfit,sans-serif;color:var(--co);margin-bottom:6px}
+#ltitle{font-size:clamp(28px,3.4vw,42px);margin-bottom:6px}
+#stitle{font-size:clamp(20px,2.2vw,25px);margin:18px 0 10px;color:var(--ink)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dots a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--pan);color:var(--mut);text-decoration:none;font:600 13px Outfit,sans-serif}
+.dots a.on{background:var(--co);color:#fff}
+.dots a.seen{color:var(--ok)}
+#sbody p,#sbody li{max-width:66ch}
+#sbody ul,#sbody ol{padding-left:22px}
+.try,.keep{margin-top:14px;padding:12px 16px;border-radius:14px}
+.try{border:1.5px dashed var(--co)}
+.keep{background:var(--pan)}
+.try b,.keep b{display:block;font:600 15px Outfit,sans-serif;margin-bottom:2px}
+.try b{color:var(--co)}
+.keep b{color:var(--acc)}
+.try[hidden],.keep[hidden]{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:clamp(20px,3vw,32px) 0 0}
+.pager button{min-height:48px;padding:0 20px;border-radius:999px;font:600 16px Outfit,sans-serif;border:1.5px solid var(--co);background:var(--bg);color:var(--co)}
+.pager button.next{background:var(--co);color:#fff;margin-left:auto}
+.pager button[hidden]{display:none}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--co);background:var(--pan2);color:var(--co);font:600 15px Outfit,sans-serif}
+.btn.pri,.btn[aria-pressed=true]{background:var(--co);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.msg{margin:10px 0 0;min-height:2.6em;font-size:16px}
+.cap{font-size:14px;color:var(--mut);margin:8px 0 0}
+.v3d{height:clamp(280px,40vw,400px);border-radius:14px;background:radial-gradient(circle at 50% 40%,var(--pan2),var(--pan));cursor:grab;touch-action:pan-y}
+.v3d canvas{display:block;width:100%!important;height:100%!important}
+.base{display:inline-grid;place-items:center;aspect-ratio:1;border-radius:8px;color:#fff;font:700 15px Outfit,sans-serif}
+.bA{background:var(--A)}.bT,.bU{background:var(--T)}.bG{background:var(--G)}.bC{background:var(--C)}
+svg text{font-family:Outfit,system-ui,sans-serif}
+.lbl{font:600 13px Outfit,sans-serif;fill:var(--mut)}
+.lbl2{font:700 15px Outfit,sans-serif;fill:var(--ink)}
+.big{font:700 22px Outfit,sans-serif;fill:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.figs div{background:var(--pan2);border-radius:12px;padding:10px}
+.figs b{display:block;font:700 clamp(20px,2.6vw,28px) Outfit,sans-serif;color:var(--co)}
+.figs span{font-size:13px;color:var(--mut);line-height:1.3;display:block}
+</style>
+<main class="band" style="padding-top:clamp(20px,3vw,36px)">
+  <div class="wrap lesson">
+    <div id="stagewrap"><section id="stage" aria-live="polite"></section></div>
+    <article>
+      <div class="kick" id="lkick"></div>
+      <h2 id="ltitle"></h2>
+      <div class="dots" id="dots"></div>
+      <h3 id="stitle"></h3>
+      <div id="sbody"></div>
+      <div class="try" id="stry"></div>
+      <div class="keep" id="skeep"></div>
+      <div class="pager">
+        <button id="prev"></button>
+        <button id="next" class="next"></button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<style>
+footer{background:var(--pan);border-top:1px solid var(--line);margin-top:clamp(24px,4vw,56px)}
+footer h3{font-size:22px;margin-bottom:10px}
+footer ul{margin:0;padding-left:20px;columns:2 320px;column-gap:40px}
+footer li{break-inside:avoid;margin-bottom:6px;font-size:15px}
+footer .note{font-size:14px;color:var(--mut);margin-top:16px;max-width:80ch}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://www.cancer.gov/about-cancer/understanding/what-is-cancer">National Cancer Institute — What Is Cancer?</a></li>
+      <li><a href="https://www.cancer.org/cancer/understanding-cancer/genes-and-cancer.html">American Cancer Society — Genes and Cancer</a></li>
+      <li><a href="https://www.genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics">NHGRI — A Brief Guide to Genomics</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK21068/">Alberts et al., Molecular Biology of the Cell — Cell Chemistry</a></li>
+      <li><a href="https://wis-wander.weizmann.ac.il/node/11205">Weizmann Institute — Cell Replacement by the Numbers (Sender &amp; Milo, 2021)</a></li>
+      <li><a href="https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/">Smithsonian — 37,2 trillions de cellules (Bianconi et al., 2013)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3639319/">Ganai &amp; Johansson — fidélité de la copie de l’ADN</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/12583/">NCBI ClinVar — KRAS c.35G&gt;T (p.Gly12Val)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6813200/">Frontiers in Oncology (2019) — mutations des codons 12, 13, 61 de RAS</a></li>
+      <li><a href="https://pdb101.rcsb.org/">PDB-101 — pour explorer les vraies structures 3D</a></li>
+    </ul>
+    <p class="note">Contenu pédagogique pour apprendre, pas un avis médical. Les scènes sont simplifiées : tailles, couleurs et vitesses ne sont pas à l’échelle. Les petites molécules en 3D ont des coordonnées calculées avec RDKit.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/mols.js"></script>
+<script src="js/core.js"></script>
+<script src="js/l1-cancer.js"></script>
+<script src="js/l2-atomes.js"></script>
+<script src="js/l3-familles.js"></script>
+<script src="js/l4-adn.js"></script>
+<script src="js/l5-code.js"></script>
+<script src="js/l6-proteines.js"></script>
+<script src="js/l7-mutations.js"></script>
+<script src="js/l8-bilan.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
