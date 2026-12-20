@@ -24,7 +24,7 @@ export const lesson3: LessonDefinition = {
     fam: FamiliesScene,
   },
   steps: [
-    { scene: 'cell' },
+    { scene: 'cell', sources: ['alberts-cell-chemistry'] },
     { scene: 'oil' },
     { scene: 'polymer' },
     { scene: 'mol3d', mode: SUGAR_AND_FAT },

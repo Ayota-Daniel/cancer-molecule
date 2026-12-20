@@ -33,10 +33,10 @@ export const lesson4: LessonDefinition = {
   steps: [
     { scene: 'mol3d', mode: NUCLEOTIDE },
     { scene: 'mol3d', mode: FOUR_BASES },
-    { scene: 'pairing' },
+    { scene: 'pairing', sources: ['nhgri-genomics-guide'] },
     { scene: 'helix' },
-    { scene: 'pack' },
-    { scene: 'repl' },
+    { scene: 'pack', sources: ['nhgri-genomics-guide'] },
+    { scene: 'repl', sources: ['nhgri-genomics-guide', 'ganai-johansson-dna-fidelity'] },
   ],
   content: {
     fr: lesson4Fr,
