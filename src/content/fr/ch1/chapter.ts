@@ -9,8 +9,3 @@ export const chapter1Fr: ChapterContent = {
   footerNote:
     'Contenu pédagogique pour apprendre, pas un avis médical. Les scènes sont simplifiées : tailles, couleurs et vitesses ne sont pas à l’échelle. Les petites molécules en 3D ont des coordonnées calculées avec RDKit.',
 };
-
-/* Titles of the lessons not ported yet, so the lesson bar matches the prototype. */
-export const pendingLessonTitlesFr = {
-  bilan: 'Bilan et quiz',
-};
