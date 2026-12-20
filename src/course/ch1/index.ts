@@ -1,6 +1,7 @@
 import type { ChapterDefinition, LessonDefinition } from '../types.ts';
 import { chapter1Fr, pendingLessonTitlesFr } from '../../content/fr/ch1/chapter.ts';
 import { lesson1 } from './l1-cancer.ts';
+import { lesson2 } from './l2-atomes.ts';
 
 /*
  * A lesson not ported yet: it appears in the lesson bar with its title and shows a
@@ -22,7 +23,7 @@ export const chapter1: ChapterDefinition = {
   number: 1,
   lessons: [
     lesson1,
-    pendingLesson('atomes'),
+    lesson2,
     pendingLesson('familles'),
     pendingLesson('adn'),
     pendingLesson('code'),
