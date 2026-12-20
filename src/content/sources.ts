@@ -120,6 +120,44 @@ export const SOURCES = {
     label: { fr: 'BioNumbers (Harvard) — diamètre d’un cheveu' },
     url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258',
   },
+
+  /* Added in phase 3, for lessons 5 to 8; each one read on its page. */
+  'genome-gov-genomes-at-work': {
+    label: { fr: 'NHGRI — Genomes at Work (≈ 20 000 gènes, moins de 2 % du génome)' },
+    url: 'https://www.genome.gov/dna-day/15-ways/genomes-at-work',
+  },
+  'medlineplus-kras': {
+    label: { fr: 'MedlinePlus Genetics — le gène KRAS (chromosome 12)' },
+    url: 'https://medlineplus.gov/genetics/gene/kras/',
+  },
+  'uniprot-kras': {
+    label: { fr: 'UniProt P01116 — protéine KRAS (189 acides aminés, versions 4A et 4B)' },
+    url: 'https://www.uniprot.org/uniprotkb/P01116/entry',
+  },
+  'uniprot-titin': {
+    label: { fr: 'UniProt Q8WZ42 — titine (34 350 acides aminés)' },
+    url: 'https://www.uniprot.org/uniprotkb/Q8WZ42/entry',
+  },
+  'openstax-genetic-code': {
+    label: { fr: 'OpenStax Biology 2e — The Genetic Code (64 codons)' },
+    url: 'https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code',
+  },
+  'openstax-proteins': {
+    label: { fr: 'OpenStax Biology 2e — Proteins (20 acides aminés, hélice alpha, hémoglobine)' },
+    url: 'https://openstax.org/books/biology-2e/pages/3-4-proteins',
+  },
+  'openstax-enzymes': {
+    label: { fr: 'OpenStax Organic Chemistry — Enzymes and Coenzymes (accélérations d’un facteur million)' },
+    url: 'https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes',
+  },
+  'nci-brca': {
+    label: { fr: 'National Cancer Institute — BRCA Gene Changes' },
+    url: 'https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet',
+  },
+  'nci-sotorasib-2021': {
+    label: { fr: 'National Cancer Institute (2021) — autorisation du sotorasib pour KRAS G12C' },
+    url: 'https://www.cancer.gov/news-events/cancer-currents-blog/2021/fda-sotorasib-lung-cancer-kras',
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof SOURCES;

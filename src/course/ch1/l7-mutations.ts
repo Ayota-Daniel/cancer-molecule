@@ -26,10 +26,10 @@ export const lesson7: LessonDefinition = {
   steps: [
     { scene: 'sentence' },
     { scene: 'effects' },
-    { scene: 'causes' },
-    { scene: 'repair' },
-    { scene: 'lab' },
-    { scene: 'cascade', mode: STUCK_RELAY },
+    { scene: 'causes', sources: ['acs-genes-and-cancer'] },
+    { scene: 'repair', sources: ['nci-brca'] },
+    { scene: 'lab', sources: ['clinvar-kras-g12v', 'frontiers-2019-ras-codons', 'medlineplus-kras'] },
+    { scene: 'cascade', mode: STUCK_RELAY, sources: ['nci-sotorasib-2021'] },
     { scene: 'hits' },
   ],
   content: {

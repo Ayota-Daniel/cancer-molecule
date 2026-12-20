@@ -19,11 +19,11 @@ export const lesson5: LessonDefinition = {
     expr: ExpressionScene,
   },
   steps: [
-    { scene: 'gene' },
+    { scene: 'gene', sources: ['genome-gov-genomes-at-work', 'medlineplus-kras'] },
     { scene: 'tx' },
-    { scene: 'splice' },
-    { scene: 'wheel' },
-    { scene: 'tl' },
+    { scene: 'splice', sources: ['uniprot-kras'] },
+    { scene: 'wheel', sources: ['openstax-genetic-code'] },
+    { scene: 'tl', sources: ['uniprot-kras'] },
     { scene: 'expr' },
   ],
   content: {

@@ -59,6 +59,7 @@ describe('the whole code', () => {
 });
 
 describe('KRAS', () => {
+  // Same as the start of the UniProt P01116 sequence (MTEYKLVVVGAGG…), checked in phase 3.
   it('starts with Met-Thr-Glu-Tyr-Lys-Leu-Val-Val-Val-Gly-Ala-Gly-Gly, as lesson 5 says', () => {
     expect(translateCodons(KRAS_CODONS_1_TO_13)).toBe('MTEYKLVVVGAGG');
   });

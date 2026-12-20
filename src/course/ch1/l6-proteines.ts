@@ -28,11 +28,11 @@ export const lesson6: LessonDefinition = {
     cascade: SignalingRelayScene,
   },
   steps: [
-    { scene: 'mol3d', mode: THREE_AMINO_ACIDS },
-    { scene: 'peptide' },
-    { scene: 'fold', mode: HELIX },
-    { scene: 'fold', mode: GLOBULE },
-    { scene: 'enzyme' },
+    { scene: 'mol3d', mode: THREE_AMINO_ACIDS, sources: ['openstax-proteins'] },
+    { scene: 'peptide', sources: ['uniprot-kras', 'uniprot-titin'] },
+    { scene: 'fold', mode: HELIX, sources: ['openstax-proteins'] },
+    { scene: 'fold', mode: GLOBULE, sources: ['openstax-proteins'] },
+    { scene: 'enzyme', sources: ['openstax-enzymes'] },
     { scene: 'cascade', mode: NORMAL_RELAY },
   ],
   content: {
