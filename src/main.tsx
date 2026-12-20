@@ -20,9 +20,15 @@ if (rootElement === null) {
   throw new Error('Missing #root element in index.html');
 }
 
+/*
+ * useTransitions={false}: navigations render immediately instead of inside a React
+ * transition. Otherwise the URL can change before the page does, and an arrow key
+ * pressed in between would act on the previous step. The course loads no data, so
+ * transitions bring nothing here.
+ */
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>,
