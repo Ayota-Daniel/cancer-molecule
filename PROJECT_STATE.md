@@ -53,39 +53,41 @@ Every source below was read on its page; the step that shows the number cites it
 | Lesson | Number in the text | Source (registry id) | Status |
 |---|---|---|---|
 | 1 | 30 000 à 37 000 milliards de cellules | sender-fuchs-milo-2016-cell-count (3.0·10¹³), bianconi-2013-cell-count (37.2 trillion) | confirmed |
-| 1 | cellules de 10 à 30 µm | bionumbers-cell-diameter: 15 µm, range 10–20 µm (cultured mammalian cells) | **source says 10–20 µm** |
+| 1 | cellules de 10 à 20 µm (was 30) | bionumbers-cell-diameter: 15 µm, range 10–20 µm | confirmed after change |
 | 1 | 46 chromosomes | nhgri-genomics-guide, alberts-dna-packaging | confirmed |
 | 1 | ADN de 2 nm de large | openstax-dna-structure | confirmed |
-| 1 | 50 000 largeurs d'ADN dans un cheveu | bionumbers-hair-diameter: scalp hair 60–80 µm (nano.gov: 80–100 µm) → 30 000 to 50 000 | **upper end only** |
+| 1 | plusieurs dizaines de milliers de largeurs d'ADN dans un cheveu (was 50 000) | bionumbers-hair-diameter: 60–80 µm (nano.gov: 80–100 µm) ÷ 2 nm | confirmed after change |
 | 1 | 330 milliards/jour, ≈ 4 millions/s, surtout sang et intestin | sender-milo-2021-turnover (0.33·10¹²/day, ~90 % blood; 330·10⁹ ÷ 86 400 s ≈ 3.8·10⁶/s) | confirmed |
 | 1 | zoom: ≈ 1,7 m / ≈ 20 µm / ≈ 6 µm | Sender 2016 (reference man 1.70 m), BioNumbers (10–20 µm), Alberts (nucleus ≈ 6 µm) | confirmed |
-| 1 | zoom: tissu ≈ 1 mm | none — illustrative field of view (the drawing shows ≈ 11 cells across, ≈ 0.2 mm) | **no source** |
+| 1 | zoom: tissu ≈ 0,2 mm (was 1 mm) | derived from the drawing: ≈ 11 cells of ≈ 20 µm (BioNumbers) | derived |
 | 2 | atome ≈ un dixième de milliardième de mètre | openstax-atomic-structure ("on the order of 10⁻¹⁰ m") | confirmed |
 | 2 | liaison H plus de 20 fois plus faible | alberts-chemical-components, Table 2-2: covalent 90, hydrogen 4 (vacuum) / 1 (water) kcal/mol | confirmed |
 | 2 | angles ≈ 109° et ≈ 104° | libretexts-molecular-geometry (109.5°, 104.5°) | confirmed |
 | 2, 4 | A–T 2 liaisons, G–C 3 | openstax-dna-structure | confirmed |
 | 2 | brins séparés vers 90–95 °C, PCR vers 95 °C | sigma-pcr (denaturation at 95 °C breaks the hydrogen bonds) | confirmed (95 °C) |
 | 3 | 70 % d'eau | alberts-cell-chemistry, alberts-chemical-components | confirmed |
-| 3 | protéines = la plus grande part du reste | none read yet (a 2020 review gives ≈ 60 % of dry mass, not checked) | **no source** |
+| 3 | protéines = la plus grande part du reste | neurohr-amon-2020-cell-composition (protein 60 %, lipids 16 %, carbohydrates 7 %, RNA + DNA 5 % of dry mass) | confirmed |
 | 3 | acide palmitique 16 carbones; glucose C₆H₁₂O₆, anneau 5 C + 1 O; TEP-scan | nist-palmitic-acid, openstax-carbohydrates, nci-radioactive-glucose | confirmed |
 | 4 | 2 nm, 0,34 nm par paire, 3,4 nm par tour | openstax-dna-structure | confirmed |
-| 4 | **10,5 paires par tour** | openstax-dna-structure says **10**; alberts-dna-structure text says "every ten base pairs" (figure legend 10.4) | **text inconsistent, see flags** |
+| 4 | 10 paires par tour (was 10,5) | openstax-dna-structure (10), alberts-dna-structure ("every ten base pairs") | confirmed after change |
 | 4 | 1953, Watson & Crick, Franklin | openstax-dna-structure (Franklin's data), kcl-photograph-51 (25 April 1953) | confirmed |
 | 4 | ≈ 2 m d'ADN, noyau de quelques µm | alberts-dna-packaging | confirmed |
-| 4 | ≈ deux tours autour des histones | alberts-dna-packaging says **1.65 turns** | **approximate, see flags** |
+| 4 | un peu moins de deux tours autour des histones (was environ deux) | alberts-dna-packaging (1.65 turns) | confirmed after change |
 | 4 | 6 milliards de bases, < 1 erreur par milliard | nhgri-genomics-guide (3 billion), ganai-johansson-dna-fidelity (< 10⁻⁹) | confirmed |
 
 The Weizmann Institute page (prototype source) was removed: it no longer loads (expired TLS certificate). Sender & Milo 2021 replaces it.
 
-### Content flags (proposed text changes, waiting for the owner)
+### Content changes (approved by the owner and applied in phase 2)
 
-1. **Lesson 4, step 4 (strong):** "un tour complet tous les 10,5 paires de bases environ, soit à peu près 3,4 nanomètres" → "tous les **10** paires de bases environ, soit à peu près 3,4 nanomètres" (10 × 0.34 nm = 3.4 nm, as OpenStax and Alberts). Same change in the "À retenir" box and the "≈ 10,5" figure; the 3D helix would then use 10 pairs per turn.
-2. **Lesson 1, step 1:** "entre 10 et 30 micromètres" → "entre 10 et 20 micromètres" (BioNumbers).
-3. **Lesson 1, step 1:** "environ 50 000" DNA widths per hair → "plusieurs dizaines de milliers" (hair 60–100 µm ÷ 2 nm = 30 000–50 000).
-4. **Lesson 1, zoom label:** "Tissu · ≈ 1 mm" → "≈ 0,2 mm" (what the drawing shows) or no scale.
-5. **Lesson 4, step 5:** "environ deux tours" → "un peu moins de deux tours" (1.65 turns, Alberts).
-6. **Lesson 4, step 6:** add to the replication caption that errors are greatly exaggerated (one in ten in the animation, less than one per billion in reality).
-7. **Lesson 3, step 1:** "les protéines (la part la plus importante)" still needs a source.
+All listed in `src/content/approvedTextChanges.ts` with their reasons; the verbatim test applies them to the prototype's text, so any other difference still fails.
+
+1. Lesson 4, step 4: "tous les 10,5 paires" → "toutes les 10 paires" (body and "À retenir"); helix figure "≈ 10"; the 3D helix now has 10 base pairs per turn (3.4 nm). Also fixes the agreement "toutes les … paires".
+2. Lesson 1, step 1: cells "entre 10 et 20 micromètres" (was 30).
+3. Lesson 1, step 1: "plusieurs dizaines de milliers" DNA widths per hair (was "environ 50 000").
+4. Lesson 1, zoom label: "Tissu · ≈ 0,2 mm" (was ≈ 1 mm; the drawing shows about 11 cells of ≈ 20 µm).
+5. Lesson 4, step 5: "un peu moins de deux tours" around the histones (was "environ deux tours"; Alberts: 1.65 turns).
+6. Lesson 4, step 6: the replication caption now says errors are greatly exaggerated.
+7. Lesson 3, step 1: "les protéines (la part la plus importante)" is now sourced (Neurohr & Amon 2020: 60 % of a mammalian cell's dry mass); no text change.
 
 ### Accessibility (phase 4)
 

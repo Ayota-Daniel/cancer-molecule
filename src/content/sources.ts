@@ -112,6 +112,10 @@ export const SOURCES = {
     label: { fr: 'BioNumbers (Harvard) — diamètre d’une cellule de mammifère' },
     url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100432',
   },
+  'neurohr-amon-2020-cell-composition': {
+    label: { fr: 'Neurohr & Amon (2020), Trends in Cell Biology — composition d’une cellule (protéines 60 % de la masse sèche)' },
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8777196/',
+  },
   'bionumbers-hair-diameter': {
     label: { fr: 'BioNumbers (Harvard) — diamètre d’un cheveu' },
     url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258',

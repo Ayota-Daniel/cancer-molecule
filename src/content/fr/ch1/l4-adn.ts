@@ -6,7 +6,11 @@ import type { PackingLabels } from '../../../scenes/ch1/l4/PackingScene.tsx';
 import type { ReplicationLabels } from '../../../scenes/ch1/l4/ReplicationScene.tsx';
 import { MOLECULE_CAPTION_FR } from './shared.ts';
 
-/* Lesson 4 — DNA. Text copied verbatim from the prototype. */
+/*
+ * Lesson 4 — DNA. Text copied verbatim from the prototype, except the owner-approved
+ * changes listed in src/content/approvedTextChanges.ts. Labels changed with them:
+ * helix figure ≈ 10 (was ≈ 10,5), replication caption says errors are exaggerated.
+ */
 
 type Lesson4Labels = {
   mol3d: MoleculeLabels;
@@ -74,19 +78,19 @@ Conséquence géniale : un brin suffit pour reconstruire l’autre. C’est le p
       body: `
 Les deux brins s’enroulent l’un autour de l’autre en une **double hélice**. Sa structure a été décrite en 1953 par James Watson et Francis Crick, en s’appuyant notamment sur les images de diffraction aux rayons X obtenues par Rosalind Franklin.
 
-Quelques mesures : environ 2 nanomètres de diamètre et un tour complet tous les 10,5 paires de bases environ, soit à peu près 3,4 nanomètres.
+Quelques mesures : environ 2 nanomètres de diamètre et un tour complet toutes les 10 paires de bases environ, soit à peu près 3,4 nanomètres.
 
 La rampe sucre-phosphate est à l’extérieur, au contact de l’eau. Les bases sont à l’intérieur, empilées comme les marches d’un escalier en colimaçon. Les deux sillons de l’hélice, un grand et un petit, permettent à certaines protéines de « lire » les bases sans ouvrir l’ADN.
 `,
       tryIt: 'Fais tourner l’hélice. Passe en vue de dessus pour voir l’escalier en colimaçon.',
-      keep: 'Rampe sucre-phosphate dehors, bases dedans. 2 nm de large, un tour tous les 10,5 paires environ.',
+      keep: 'Rampe sucre-phosphate dehors, bases dedans. 2 nm de large, un tour toutes les 10 paires environ.',
     },
     {
       title: '2 mètres d’ADN dans un noyau',
       body: `
 Mis bout à bout, les 46 chromosomes d’une cellule font environ 2 mètres d’ADN. Et tout ça tient dans un noyau de quelques micromètres.
 
-Le secret : l’enroulement. L’ADN fait environ deux tours autour de petites bobines de protéines, les **histones**. Chaque bobine enroulée forme un **nucléosome** : on dirait un collier de perles. Les perles se resserrent en une fibre, qui se replie encore.
+Le secret : l’enroulement. L’ADN fait un peu moins de deux tours autour de petites bobines de protéines, les **histones**. Chaque bobine enroulée forme un **nucléosome** : on dirait un collier de perles. Les perles se resserrent en une fibre, qui se replie encore.
 
 Juste avant la division, chaque chromosome est condensé au maximum : c’est la forme en X qu’on voit au microscope, deux copies identiques collées au centre.
 
@@ -157,7 +161,7 @@ Moins d’une sur un milliard, mais sur 6 milliards de bases, il peut quand mêm
       pause: 'Pause',
       figures: [
         { value: '2 nm', label: 'de diamètre' },
-        { value: '≈ 10,5', label: 'paires de bases par tour' },
+        { value: '≈ 10', label: 'paires de bases par tour' },
         { value: '≈ 3,4 nm', label: 'par tour' },
       ],
       caption:
@@ -187,7 +191,8 @@ Moins d’une sur un milliard, mais sur 6 milliards de bases, il peut quand mêm
       basesCopied: 'bases copiées',
       errorsFixed: 'erreurs corrigées',
       errorRate: { value: '< 1', label: 'erreur par milliard après relecture' },
-      caption: 'Brins anciens en noir, brins neufs en bleu. Une erreur apparaît en rouge, puis elle est corrigée.',
+      caption:
+        'Brins anciens en noir, brins neufs en bleu. Une erreur apparaît en rouge, puis elle est corrigée. Les erreurs sont très exagérées : une base sur dix ici, moins d’une sur un milliard en réalité.',
     },
   },
 };

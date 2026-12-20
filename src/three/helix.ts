@@ -8,8 +8,9 @@ import { cylinderBetween, plasticMaterial } from './shapes.ts';
 /*
  * Procedural B-DNA, port of the prototype's buildHelix().
  * Drawn to scale (1 unit = 1/3 nm): 0.34 nm rise per base pair, radius 1 nm
- * (2 nm wide), 10.5 base pairs per turn. The angular offset between the two
- * strands makes the major and minor grooves.
+ * (2 nm wide), 10 base pairs per turn, so 3.4 nm per turn (OpenStax, Alberts).
+ * The prototype used 10.5; changed with the lesson 4 text (approved in phase 2).
+ * The angular offset between the two strands makes the major and minor grooves.
  *
  * The helix is built once per lesson, so call this through bag.untracked(): its
  * short intro animation must finish even if the learner leaves the step early,
@@ -19,7 +20,8 @@ import { cylinderBetween, plasticMaterial } from './shapes.ts';
 const SCALE = 3;
 const RISE = 0.34 * SCALE;
 const RADIUS = 1.0 * SCALE;
-const TURN_PER_PAIR = (2 * Math.PI) / 10.5;
+const PAIRS_PER_TURN = 10;
+const TURN_PER_PAIR = (2 * Math.PI) / PAIRS_PER_TURN;
 const GROOVE_OFFSET = 2.3;
 
 const BASE_HEX: Record<DnaBase, string> = {

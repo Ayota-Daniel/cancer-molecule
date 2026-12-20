@@ -7,6 +7,7 @@ import { CHAPTERS, lessonContent } from '../course/index.ts';
 import { AVAILABLE_LOCALES } from '../i18n/locales.ts';
 import { InlineMarkdown, Markdown } from '../markdown/Markdown.tsx';
 import { isSourceId } from './sources.ts';
+import { APPROVED_TEXT_CHANGES } from './approvedTextChanges.ts';
 
 /* ---------- structure and content agree ---------- */
 
@@ -108,6 +109,23 @@ function normalizeHtml(html: string): string {
     .trim();
 }
 
+/* The prototype's step text with the owner-approved changes applied (see approvedTextChanges.ts). */
+function withApprovedChanges(lessonId: string, stepNumber: number, step: PrototypeStep): PrototypeStep {
+  const changed = { ...step };
+  for (const change of APPROVED_TEXT_CHANGES) {
+    if (change.lessonId !== lessonId || change.step !== stepNumber) {
+      continue;
+    }
+    const original = changed[change.field] ?? '';
+    const occurrences = original.split(change.from).length - 1;
+    if (occurrences !== 1) {
+      throw new Error(`Approved change not found exactly once in ${lessonId} step ${stepNumber}: "${change.from}"`);
+    }
+    changed[change.field] = original.replace(change.from, change.to);
+  }
+  return changed;
+}
+
 function renderBlocks(source: string): string {
   return normalizeHtml(renderToStaticMarkup(<Markdown source={source} />));
 }
@@ -116,7 +134,7 @@ function renderInline(source: string): string {
   return normalizeHtml(renderToStaticMarkup(<InlineMarkdown source={source} />));
 }
 
-describe('French text matches the prototype word for word', () => {
+describe('French text matches the prototype word for word (plus approved changes)', () => {
   const prototypeLessons = loadPrototypeLessons();
   const chapter1 = CHAPTERS[0];
 
@@ -137,8 +155,9 @@ describe('French text matches the prototype word for word', () => {
       expect(content.steps).toHaveLength(prototype.steps.length);
     });
 
-    prototype.steps.forEach((prototypeStep, index) => {
+    prototype.steps.forEach((originalStep, index) => {
       const step = content.steps[index];
+      const prototypeStep = withApprovedChanges(lesson.id, index + 1, originalStep);
 
       it(`${lesson.id} step ${index + 1}: same title, body, try and keep`, () => {
         expect(step.title).toBe(prototypeStep.t);

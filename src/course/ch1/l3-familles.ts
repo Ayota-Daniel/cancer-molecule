@@ -24,7 +24,10 @@ export const lesson3: LessonDefinition = {
     fam: FamiliesScene,
   },
   steps: [
-    { scene: 'cell', sources: ['alberts-cell-chemistry', 'alberts-chemical-components'] },
+    {
+      scene: 'cell',
+      sources: ['alberts-cell-chemistry', 'alberts-chemical-components', 'neurohr-amon-2020-cell-composition'],
+    },
     { scene: 'oil' },
     { scene: 'polymer' },
     {

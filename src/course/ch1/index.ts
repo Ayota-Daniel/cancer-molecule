@@ -58,6 +58,7 @@ export const chapter1: ChapterDefinition = {
     'kcl-photograph-51',
     'bionumbers-cell-diameter',
     'bionumbers-hair-diameter',
+    'neurohr-amon-2020-cell-composition',
   ],
   content: {
     fr: chapter1Fr,
