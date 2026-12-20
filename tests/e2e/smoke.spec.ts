@@ -88,11 +88,24 @@ test('every step opens with "Suivant", without errors or horizontal overflow', a
 
       const overflowing = await findOverflowingElements(page);
       expect(overflowing, `overflow at ${expectedPath}`).toEqual([]);
+      await expectThreeDimensionalSceneDrawn(page, expectedPath);
     }
   }
 
   expect(errors).toEqual([]);
 });
+
+/*
+ * A 3D scene must really draw (a canvas inside its viewer), not fall back to the
+ * "3D unavailable" message: headless Chromium has WebGL through SwiftShader.
+ */
+async function expectThreeDimensionalSceneDrawn(page: Page, path: string): Promise<void> {
+  const viewers = page.locator('.layer.on .v3d');
+  if ((await viewers.count()) === 0) {
+    return;
+  }
+  await expect(page.locator('.layer.on .v3d canvas'), `3D canvas at ${path}`).toHaveCount(await viewers.count());
+}
 
 test('every step also opens directly from its URL', async ({ page }) => {
   const errors = collectErrors(page);
@@ -132,4 +145,44 @@ test('incomplete or unknown URLs land on a valid step', async ({ page }) => {
 
   await page.goto('/en/ch1/cancer/3');
   await expect(page).toHaveURL('/fr/ch1/cancer/3');
+});
+
+test('going back and forth between 3D lessons releases WebGL contexts', async ({ page }) => {
+  const warnings: string[] = [];
+  page.on('console', (message) => {
+    const text = message.text();
+    // Chrome's messages when too many contexts are alive. three.js also logs "Context Lost"
+    // when a viewer is disposed on purpose: that one is expected and ignored.
+    const contextTrouble = /too many active webgl contexts|context lost|context_lost/i.test(text);
+    if (contextTrouble && !text.includes('THREE.WebGLRenderer')) {
+      warnings.push(text);
+    }
+  });
+
+  /*
+   * Client-side navigation only (a reload would free every context anyway).
+   * Each round opens three 3D viewers; without disposal, 12 rounds would pass the
+   * browser's limit of about 16 live contexts and Chrome would warn.
+   */
+  await page.goto('/fr/ch1/atomes/3');
+  await expect(page.locator('.layer.on .v3d canvas')).toHaveCount(1);
+
+  for (let round = 0; round < 12; round++) {
+    await page.locator('nav.lessons a', { hasText: 'L’ADN' }).click();
+    await expect(page).toHaveURL('/fr/ch1/adn/1');
+    await expect(page.locator('.layer.on .v3d canvas')).toHaveCount(1);
+
+    await page.getByRole('link', { name: /^Étape 4/ }).click();
+    await expect(page).toHaveURL('/fr/ch1/adn/4');
+    await expect(page.locator('.layer.on .v3d canvas')).toHaveCount(1);
+
+    await page.locator('nav.lessons a', { hasText: 'Atomes et liaisons' }).click();
+    await page.getByRole('link', { name: /^Étape 3/ }).click();
+    await expect(page).toHaveURL('/fr/ch1/atomes/3');
+    await expect(page.locator('.layer.on .v3d canvas')).toHaveCount(1);
+  }
+
+  // Only the canvases of the current lesson remain in the page.
+  await expect(page.locator('canvas')).toHaveCount(1);
+  expect(warnings).toEqual([]);
 });

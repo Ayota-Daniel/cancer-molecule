@@ -4,7 +4,12 @@ import type { TissueLabels } from '../../../scenes/ch1/l1/TissueScene.tsx';
 import type { ChainLabels } from '../../../scenes/ch1/l1/ChainScene.tsx';
 import type { MapLabels } from '../../../scenes/ch1/l1/MapScene.tsx';
 
-/* Lesson 1 — Cancer is a disease of molecules. Text copied verbatim from the prototype. */
+/*
+ * Lesson 1 — Cancer is a disease of molecules. Text copied verbatim from the prototype,
+ * except the owner-approved changes listed in src/content/approvedTextChanges.ts.
+ * The zoom label "Tissu" also changed from ≈ 1 mm to ≈ 0,2 mm: the drawing shows
+ * about 11 cells of ≈ 20 µm across.
+ */
 
 type Lesson1Labels = {
   zoom: ZoomLabels;
@@ -20,9 +25,9 @@ export const lesson1Fr: LessonContent<Lesson1Labels> = {
     {
       title: 'Ton corps, vu de très près',
       body: `
-Ton corps est fait de cellules : environ 30 000 à 37 000 milliards selon les estimations. Chacune est invisible à l’œil nu : la plupart mesurent entre 10 et 30 micromètres, soit quelques centièmes de millimètre.
+Ton corps est fait de cellules : environ 30 000 à 37 000 milliards selon les estimations. Chacune est invisible à l’œil nu : la plupart mesurent entre 10 et 20 micromètres, soit quelques centièmes de millimètre.
 
-Au centre de presque chaque cellule se trouve un **noyau**. Il contient 46 **chromosomes**, qui sont de très longues molécules d’**ADN** enroulées sur elles-mêmes. L’ADN ne mesure que 2 nanomètres de large : il en faudrait environ 50 000 côte à côte pour couvrir l’épaisseur d’un cheveu.
+Au centre de presque chaque cellule se trouve un **noyau**. Il contient 46 **chromosomes**, qui sont de très longues molécules d’**ADN** enroulées sur elles-mêmes. L’ADN ne mesure que 2 nanomètres de large : il en faudrait plusieurs dizaines de milliers côte à côte pour couvrir l’épaisseur d’un cheveu.
 
 Le cancer se joue à cette dernière échelle, celle des molécules. C’est pour ça qu’on commence ici.
 `,
@@ -93,7 +98,7 @@ Ce chapitre remonte toute la chaîne, en partant du plus petit :
       ariaLabel: 'Zoom du corps jusqu’à l’ADN',
       levels: [
         { name: 'Corps', scale: '≈ 1,7 m' },
-        { name: 'Tissu', scale: '≈ 1 mm' },
+        { name: 'Tissu', scale: '≈ 0,2 mm' },
         { name: 'Cellule', scale: '≈ 20 µm' },
         { name: 'Noyau', scale: '≈ 6 µm' },
         { name: 'ADN', scale: '2 nm de large' },

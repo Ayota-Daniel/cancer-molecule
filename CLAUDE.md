@@ -47,6 +47,7 @@ src/content/sources.ts sources registry
 src/scenes/            scene components, grouped by chapter and lesson; shared helpers in scenes/shared
 src/engine/            routing, page layout, stage, step text, navigation, progress
 src/animation/         scene bag (GSAP + timers cleanup) and the useSceneBag hook
+src/three/             3D: Viewer3D component, viewer, builders, molecule coordinates
 src/markdown/          the small Markdown renderer
 src/genetics/          genetic code and mutation logic (pure, tested)
 src/i18n/              locales and interface strings
@@ -61,7 +62,9 @@ tests/e2e/             Playwright smoke test
    - puts all motion in `useSceneBag(rootRef, active, stepKey, (bag) => { … })`: this function is the prototype's `enter(mode)`; its returned cleanup is `leave`;
    - creates tweens, timelines and timers through `bag` (or plain `gsap` calls made synchronously inside the enter function), so everything stops on step change;
    - exposes button actions through a `controlsRef` set inside enter (see `ZoomScene`);
-   - reads `mode` only inside enter.
+   - may render from `mode` (a hidden scene keeps the mode of the last step that showed it);
+   - for 3D: renders `<Viewer3D active={active} handleRef={viewerRef} />` and draws with the builders in `src/three/` (`buildMolecule`, `buildHelix`). A 3D scene is registered in `src/scenes/lazy3d.ts` and imported from there, so three.js loads only when needed;
+   - uses `bag.untracked(...)` only for an animation that must finish even if the step changes (see `HelixScene`).
 2. **Content** — `src/content/fr/<chapter>/<lesson>.ts`: `LessonContent<{ sceneKey: SceneLabels; … }>` with the title, the steps (`title`, `body` in Markdown, optional `tryIt` and `keep`) and the labels of each scene. Copy French text verbatim from the prototype.
 3. **Structure** — `src/course/<chapter>/<lesson>.ts`: the lesson id (URL slug, same in all locales), its scenes, and its steps (`scene`, optional `mode`, `sources`).
 4. **Register it** in `src/course/<chapter>/index.ts`, replacing its `pendingLesson(...)` entry.

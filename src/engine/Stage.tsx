@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { LessonContent, LessonDefinition, StepDefinition } from '../course/types.ts';
 import { reduceMotion } from '../animation/reducedMotion.ts';
@@ -12,18 +12,31 @@ interface StageProps {
 
 const NO_MODE = {};
 
+/* A scene already shown in this lesson, with the mode of the last step that showed it. */
+interface VisitedScene {
+  scene: string;
+  mode: object;
+}
+
 /*
  * The left panel. Every scene visited in this lesson stays mounted (hidden when it
  * is not the current one), so it is built once and keeps its state, like the
  * prototype. Each scene restarts itself on step change through useSceneBag.
+ *
+ * A hidden scene keeps the mode of the last step that showed it, so a scene always
+ * receives a real mode and can render from it.
  */
 export function Stage({ lesson, content, step, stepKey }: StageProps) {
-  const [visitedScenes, setVisitedScenes] = useState<string[]>([step.scene]);
+  const currentMode = step.mode ?? NO_MODE;
+  const [visitedScenes, setVisitedScenes] = useState<VisitedScene[]>([
+    { scene: step.scene, mode: currentMode },
+  ]);
   const layersRef = useRef(new Map<string, HTMLDivElement>());
 
   // Adjusting state during render is React's documented way to react to a prop change.
-  if (!visitedScenes.includes(step.scene)) {
-    setVisitedScenes([...visitedScenes, step.scene]);
+  const current = visitedScenes.find((visited) => visited.scene === step.scene);
+  if (current === undefined || current.mode !== currentMode) {
+    setVisitedScenes(rememberMode(visitedScenes, step.scene, currentMode));
   }
 
   // When the scene changes, the new one fades in. This runs after the scene's own enter.
@@ -44,7 +57,7 @@ export function Stage({ lesson, content, step, stepKey }: StageProps) {
 
   return (
     <>
-      {visitedScenes.map((sceneKey) => {
+      {visitedScenes.map(({ scene: sceneKey, mode }) => {
         const SceneComponent = lesson.scenes[sceneKey];
         const isActive = sceneKey === step.scene;
         const labels = content.scenes[sceneKey];
@@ -61,15 +74,20 @@ export function Stage({ lesson, content, step, stepKey }: StageProps) {
               }
             }}
           >
-            <SceneComponent
-              active={isActive}
-              stepKey={stepKey}
-              mode={isActive ? (step.mode ?? NO_MODE) : NO_MODE}
-              labels={labels}
-            />
+            <Suspense fallback={<div className="v3d" />}>
+              <SceneComponent active={isActive} stepKey={stepKey} mode={mode} labels={labels} />
+            </Suspense>
           </div>
         );
       })}
     </>
   );
+}
+
+function rememberMode(visited: VisitedScene[], scene: string, mode: object): VisitedScene[] {
+  const alreadyVisited = visited.some((entry) => entry.scene === scene);
+  if (!alreadyVisited) {
+    return [...visited, { scene, mode }];
+  }
+  return visited.map((entry) => (entry.scene === scene ? { scene, mode } : entry));
 }

@@ -13,4 +13,5 @@ export const uiFr: UiStrings = {
   sourcesTitle: 'Sources',
   stepSourcesLabel: 'Sources de cette étape :',
   pendingLesson: 'Cette leçon est en cours de portage depuis le prototype.',
+  noWebGl: 'La 3D ne peut pas s’afficher sur cet appareil.',
 };

@@ -15,7 +15,7 @@ import type { SourceId } from '../content/sources.ts';
  * Props every scene receives.
  * - active: the scene is the one on screen.
  * - stepKey: changes on every step, so the scene can run its "enter" again.
- * - mode: step-specific settings. Read it only inside the scene's enter function.
+ * - mode: step-specific settings. A hidden scene keeps the mode of the last step that showed it.
  * - labels: the scene's words, in the current locale.
  */
 export interface SceneProps<Mode = Record<string, never>, Labels = Record<string, never>> {

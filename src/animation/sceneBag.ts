@@ -14,6 +14,8 @@ import { gsap } from 'gsap';
  */
 export interface SceneBag {
   run<T>(code: () => T): T;
+  /* Runs code whose GSAP animations must NOT be stopped by kill() (they must finish). */
+  untracked(code: () => void): void;
   timeline(vars?: gsap.TimelineVars): gsap.core.Timeline;
   to(targets: gsap.TweenTarget, vars: gsap.TweenVars): gsap.core.Tween;
   fromTo(targets: gsap.TweenTarget, fromVars: gsap.TweenVars, toVars: gsap.TweenVars): gsap.core.Tween;
@@ -30,6 +32,10 @@ export function createSceneBag(scope: Element): SceneBag {
 
   function run<T>(code: () => T): T {
     return context.add(code);
+  }
+
+  function untracked(code: () => void): void {
+    context.ignore(code);
   }
 
   function timeline(vars?: gsap.TimelineVars): gsap.core.Timeline {
@@ -78,5 +84,5 @@ export function createSceneBag(scope: Element): SceneBag {
     }
   }
 
-  return { run, timeline, to, fromTo, every, later, tick, add, kill };
+  return { run, untracked, timeline, to, fromTo, every, later, tick, add, kill };
 }

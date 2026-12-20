@@ -15,8 +15,19 @@ export const lesson1: LessonDefinition = {
     map: MapScene,
   },
   steps: [
-    { scene: 'zoom', sources: ['bianconi-2013-cell-count', 'nhgri-genomics-guide'] },
-    { scene: 'tissue', mode: { kind: 'balance' }, sources: ['sender-milo-2021-cell-replacement'] },
+    {
+      scene: 'zoom',
+      sources: [
+        'sender-fuchs-milo-2016-cell-count',
+        'bianconi-2013-cell-count',
+        'bionumbers-cell-diameter',
+        'nhgri-genomics-guide',
+        'openstax-dna-structure',
+        'bionumbers-hair-diameter',
+        'alberts-dna-packaging',
+      ],
+    },
+    { scene: 'tissue', mode: { kind: 'balance' }, sources: ['sender-milo-2021-turnover'] },
     { scene: 'tissue', mode: { kind: 'cancer' }, sources: ['nci-what-is-cancer'] },
     { scene: 'chain', sources: ['nci-what-is-cancer', 'acs-genes-and-cancer'] },
     { scene: 'map' },
