@@ -12,7 +12,6 @@ export const chapter1Fr: ChapterContent = {
 
 /* Titles of the lessons not ported yet, so the lesson bar matches the prototype. */
 export const pendingLessonTitlesFr = {
-  adn: 'L’ADN',
   code: 'Du gène à la protéine',
   proteines: 'Les protéines',
   mutations: 'Les mutations',

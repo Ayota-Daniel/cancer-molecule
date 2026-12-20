@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { SceneBag } from '../animation/sceneBag.ts';
+import { gsap } from 'gsap';
 import { reduceMotion } from '../animation/reducedMotion.ts';
 import { DNA_COMPLEMENT, type DnaBase } from '../genetics/geneticCode.ts';
 import type { ViewerHandle } from './viewer.ts';
@@ -10,6 +10,10 @@ import { cylinderBetween, plasticMaterial } from './shapes.ts';
  * Drawn to scale (1 unit = 1/3 nm): 0.34 nm rise per base pair, radius 1 nm
  * (2 nm wide), 10.5 base pairs per turn. The angular offset between the two
  * strands makes the major and minor grooves.
+ *
+ * The helix is built once per lesson, so call this through bag.untracked(): its
+ * short intro animation must finish even if the learner leaves the step early,
+ * instead of leaving rungs half-grown for good.
  */
 
 const SCALE = 3;
@@ -29,7 +33,7 @@ const STRAND_1_COLOR = '#2b3a6e';
 const STRAND_2_COLOR = '#7a86b8';
 const PHOSPHATE_COLOR = '#f08c00';
 
-export function buildHelix(viewer: ViewerHandle, sequence: string, bag: SceneBag): void {
+export function buildHelix(viewer: ViewerHandle, sequence: string): void {
   viewer.clear();
   const bases = sequence.split('') as DnaBase[];
   const height = (bases.length - 1) * RISE;
@@ -67,7 +71,7 @@ export function buildHelix(viewer: ViewerHandle, sequence: string, bag: SceneBag
   if (!reduceMotion) {
     rungs.forEach((rung, index) => {
       rung.scale.set(0.001, 0.001, 0.001);
-      bag.to(rung.scale, { x: 1, y: 1, z: 1, duration: 0.4, delay: 0.3 + index * 0.025, ease: 'back.out(2)' });
+      gsap.to(rung.scale, { x: 1, y: 1, z: 1, duration: 0.4, delay: 0.3 + index * 0.025, ease: 'back.out(2)' });
     });
   }
 }

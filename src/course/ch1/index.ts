@@ -3,6 +3,7 @@ import { chapter1Fr, pendingLessonTitlesFr } from '../../content/fr/ch1/chapter.
 import { lesson1 } from './l1-cancer.ts';
 import { lesson2 } from './l2-atomes.ts';
 import { lesson3 } from './l3-familles.ts';
+import { lesson4 } from './l4-adn.ts';
 
 /*
  * A lesson not ported yet: it appears in the lesson bar with its title and shows a
@@ -26,7 +27,7 @@ export const chapter1: ChapterDefinition = {
     lesson1,
     lesson2,
     lesson3,
-    pendingLesson('adn'),
+    lesson4,
     pendingLesson('code'),
     pendingLesson('proteines'),
     pendingLesson('mutations'),
