@@ -24,10 +24,14 @@ export const lesson3: LessonDefinition = {
     fam: FamiliesScene,
   },
   steps: [
-    { scene: 'cell', sources: ['alberts-cell-chemistry'] },
+    { scene: 'cell', sources: ['alberts-cell-chemistry', 'alberts-chemical-components'] },
     { scene: 'oil' },
     { scene: 'polymer' },
-    { scene: 'mol3d', mode: SUGAR_AND_FAT },
+    {
+      scene: 'mol3d',
+      mode: SUGAR_AND_FAT,
+      sources: ['nci-radioactive-glucose', 'nist-palmitic-acid', 'openstax-carbohydrates'],
+    },
     { scene: 'membrane' },
     { scene: 'fam' },
   ],

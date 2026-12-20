@@ -3,7 +3,10 @@ import type { LocalizedText } from '../i18n/locales.ts';
 /*
  * Sources registry. Every number shown to the learner must come from one of these.
  * Steps reference sources by id; the footer lists a chapter's sources.
- * The first ten entries are the prototype's footer list, in the same order.
+ * The first nine entries come from the prototype's footer list, in the same order.
+ * The prototype's tenth (Weizmann Institute, "Cell Replacement by the Numbers") was
+ * removed in phase 2: its page no longer loads (expired TLS certificate). It is
+ * replaced by the paper it summarised, Sender & Milo 2021.
  */
 
 export interface Source {
@@ -28,10 +31,6 @@ export const SOURCES = {
     label: { fr: 'Alberts et al., Molecular Biology of the Cell — Cell Chemistry' },
     url: 'https://www.ncbi.nlm.nih.gov/books/NBK21068/',
   },
-  'sender-milo-2021-cell-replacement': {
-    label: { fr: 'Weizmann Institute — Cell Replacement by the Numbers (Sender & Milo, 2021)' },
-    url: 'https://wis-wander.weizmann.ac.il/node/11205',
-  },
   'bianconi-2013-cell-count': {
     label: { fr: 'Smithsonian — 37,2 trillions de cellules (Bianconi et al., 2013)' },
     url: 'https://www.smithsonianmag.com/smart-news/there-are-372-trillion-cells-in-your-body-4941473/',
@@ -51,6 +50,71 @@ export const SOURCES = {
   'pdb101': {
     label: { fr: 'PDB-101 — pour explorer les vraies structures 3D' },
     url: 'https://pdb101.rcsb.org/',
+  },
+
+  /*
+   * Added in phase 2. Each one was read on its page and confirms the numbers of the
+   * steps that cite it (see PROJECT_STATE.md for the claim-by-claim list).
+   */
+  'sender-fuchs-milo-2016-cell-count': {
+    label: { fr: 'Sender, Fuchs & Milo (2016) — 30 000 milliards de cellules humaines' },
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/',
+  },
+  'sender-milo-2021-turnover': {
+    label: { fr: 'Sender & Milo (2021) — 330 milliards de cellules renouvelées par jour (PubMed)' },
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33432173/',
+  },
+  'alberts-chemical-components': {
+    label: { fr: 'Alberts et al. — The Chemical Components of a Cell (eau, liaisons)' },
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK26883/',
+  },
+  'alberts-dna-structure': {
+    label: { fr: 'Alberts et al. — The Structure and Function of DNA' },
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK26821/',
+  },
+  'alberts-dna-packaging': {
+    label: { fr: 'Alberts et al. — Chromosomal DNA and Its Packaging (2 m d’ADN, noyau de 6 µm)' },
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK26834/',
+  },
+  'openstax-dna-structure': {
+    label: { fr: 'OpenStax Biology 2e — DNA Structure and Sequencing' },
+    url: 'https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing',
+  },
+  'openstax-carbohydrates': {
+    label: { fr: 'OpenStax Biology 2e — Carbohydrates (le glucose)' },
+    url: 'https://openstax.org/books/biology-2e/pages/3-2-carbohydrates',
+  },
+  'openstax-atomic-structure': {
+    label: { fr: 'OpenStax Chemistry 2e — Atomic Structure (taille d’un atome)' },
+    url: 'https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism',
+  },
+  'libretexts-molecular-geometry': {
+    label: { fr: 'LibreTexts Chemistry — géométrie des molécules (méthane, eau)' },
+    url: 'https://chem.libretexts.org/Bookshelves/General_Chemistry/Concept_Development_Studies_in_Chemistry_(Hutchinson)/7%3A_Molecular_Geometry_and_Electron_Domain_Theory/Section_3%3A_Observation_1%3A_Geometries_of_molecules',
+  },
+  'sigma-pcr': {
+    label: { fr: 'Sigma-Aldrich (Merck) — Polymerase Chain Reaction (dénaturation à 95 °C)' },
+    url: 'https://www.sigmaaldrich.com/US/en/technical-documents/technical-article/genomics/pcr/polymerase-chain-reaction',
+  },
+  'nci-radioactive-glucose': {
+    label: { fr: 'National Cancer Institute — radioactive glucose (TEP-scan)' },
+    url: 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/radioactive-glucose',
+  },
+  'nist-palmitic-acid': {
+    label: { fr: 'NIST Chemistry WebBook — acide palmitique (C16H32O2)' },
+    url: 'https://webbook.nist.gov/cgi/cbook.cgi?ID=C57103&Mask=1',
+  },
+  'kcl-photograph-51': {
+    label: { fr: 'King’s College London — l’histoire de la Photographie 51 (Rosalind Franklin)' },
+    url: 'https://www.kcl.ac.uk/the-story-behind-photograph-51',
+  },
+  'bionumbers-cell-diameter': {
+    label: { fr: 'BioNumbers (Harvard) — diamètre d’une cellule de mammifère' },
+    url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100432',
+  },
+  'bionumbers-hair-diameter': {
+    label: { fr: 'BioNumbers (Harvard) — diamètre d’un cheveu' },
+    url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258',
   },
 } satisfies Record<string, Source>;
 

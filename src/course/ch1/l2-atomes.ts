@@ -24,12 +24,12 @@ export const lesson2: LessonDefinition = {
     melt: MeltScene,
   },
   steps: [
-    { scene: 'bohr' },
+    { scene: 'bohr', sources: ['openstax-atomic-structure'] },
     { scene: 'bond' },
-    { scene: 'mol3d', mode: MOLECULE_SHAPES },
+    { scene: 'mol3d', mode: MOLECULE_SHAPES, sources: ['libretexts-molecular-geometry', 'openstax-carbohydrates'] },
     { scene: 'polar' },
-    { scene: 'hbond' },
-    { scene: 'melt' },
+    { scene: 'hbond', sources: ['alberts-chemical-components'] },
+    { scene: 'melt', sources: ['openstax-dna-structure', 'sigma-pcr'] },
   ],
   content: {
     fr: lesson2Fr,

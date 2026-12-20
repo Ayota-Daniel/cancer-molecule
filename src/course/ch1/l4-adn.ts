@@ -31,11 +31,11 @@ export const lesson4: LessonDefinition = {
     repl: ReplicationScene,
   },
   steps: [
-    { scene: 'mol3d', mode: NUCLEOTIDE },
-    { scene: 'mol3d', mode: FOUR_BASES },
-    { scene: 'pairing', sources: ['nhgri-genomics-guide'] },
-    { scene: 'helix' },
-    { scene: 'pack', sources: ['nhgri-genomics-guide'] },
+    { scene: 'mol3d', mode: NUCLEOTIDE, sources: ['openstax-dna-structure'] },
+    { scene: 'mol3d', mode: FOUR_BASES, sources: ['openstax-dna-structure'] },
+    { scene: 'pairing', sources: ['nhgri-genomics-guide', 'openstax-dna-structure'] },
+    { scene: 'helix', sources: ['openstax-dna-structure', 'alberts-dna-structure', 'kcl-photograph-51'] },
+    { scene: 'pack', sources: ['nhgri-genomics-guide', 'alberts-dna-packaging'] },
     { scene: 'repl', sources: ['nhgri-genomics-guide', 'ganai-johansson-dna-fidelity'] },
   ],
   content: {
