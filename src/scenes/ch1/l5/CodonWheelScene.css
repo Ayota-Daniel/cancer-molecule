@@ -1,0 +1,14 @@
+/* Wheel and details side by side; stacked on narrow screens (prototype values). */
+
+.codon-wheel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .codon-wheel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

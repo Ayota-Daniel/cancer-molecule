@@ -6,6 +6,7 @@ import { DNA_COMPLEMENT, type DnaBase } from '../../../genetics/geneticCode.ts';
 import { BASE_COLOR } from '../../shared/colors.ts';
 import { randomBetween } from '../../shared/random.ts';
 import type { Figure } from '../../shared/Figures.tsx';
+import { escapeHtml } from '../../shared/escapeHtml.ts';
 
 /*
  * Lesson 4, step 6: a replication fork moves along the DNA. Behind it, each old
@@ -120,10 +121,10 @@ export function ReplicationScene({ active, stepKey, labels }: SceneProps<object,
         ${newTop.length > 1 ? polyline(newTop, 'var(--co)') : ''}
         ${newBottom.length > 1 ? polyline(newBottom, 'var(--co)') : ''}
         <path d="M${forkX - 34},150 l40,-26 l0,52 z" fill="var(--acc)" opacity=".85"/>
-        <text x="${forkX - 10}" y="200" class="lbl" text-anchor="middle">${escapeText(labels.helicase)}</text>
+        <text x="${forkX - 10}" y="200" class="lbl" text-anchor="middle">${escapeHtml(labels.helicase)}</text>
         <ellipse cx="${forkX - 70}" cy="80" rx="24" ry="17" fill="var(--co)" opacity=".35"/>
         <ellipse cx="${forkX - 70}" cy="220" rx="24" ry="17" fill="var(--co)" opacity=".35"/>
-        <text x="${forkX - 70}" y="50" class="lbl" text-anchor="middle">${escapeText(labels.polymerase)}</text>`;
+        <text x="${forkX - 70}" y="50" class="lbl" text-anchor="middle">${escapeHtml(labels.polymerase)}</text>`;
       copiedCount.textContent = String(copied);
     }
 
@@ -165,9 +166,4 @@ export function ReplicationScene({ active, stepKey, labels }: SceneProps<object,
 
 function polyline(points: string[], color: string): string {
   return `<polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="4"/>`;
-}
-
-/* Labels go into innerHTML here, so escape the characters HTML treats specially. */
-function escapeText(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
