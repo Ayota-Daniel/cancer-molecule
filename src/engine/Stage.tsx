@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { LessonContent, LessonDefinition, StepDefinition } from '../course/types.ts';
 import { reduceMotion } from '../animation/reducedMotion.ts';
@@ -74,12 +74,9 @@ export function Stage({ lesson, content, step, stepKey }: StageProps) {
               }
             }}
           >
-            <SceneComponent
-              active={isActive}
-              stepKey={stepKey}
-              mode={mode}
-              labels={labels}
-            />
+            <Suspense fallback={<div className="v3d" />}>
+              <SceneComponent active={isActive} stepKey={stepKey} mode={mode} labels={labels} />
+            </Suspense>
           </div>
         );
       })}

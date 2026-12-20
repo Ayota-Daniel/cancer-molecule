@@ -1,6 +1,6 @@
 import type { LessonDefinition } from '../types.ts';
 import type { MoleculeMode } from '../../scenes/shared/MoleculeScene.tsx';
-import { MoleculeScene } from '../../scenes/shared/MoleculeScene.tsx';
+import { MoleculeScene } from '../../scenes/lazy3d.ts';
 import { BohrScene } from '../../scenes/ch1/l2/BohrScene.tsx';
 import { BondScene } from '../../scenes/ch1/l2/BondScene.tsx';
 import { PolarScene } from '../../scenes/ch1/l2/PolarScene.tsx';

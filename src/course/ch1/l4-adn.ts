@@ -1,8 +1,7 @@
 import type { LessonDefinition } from '../types.ts';
 import type { MoleculeMode } from '../../scenes/shared/MoleculeScene.tsx';
-import { MoleculeScene } from '../../scenes/shared/MoleculeScene.tsx';
+import { HelixScene, MoleculeScene } from '../../scenes/lazy3d.ts';
 import { PairingScene } from '../../scenes/ch1/l4/PairingScene.tsx';
-import { HelixScene } from '../../scenes/ch1/l4/HelixScene.tsx';
 import { PackingScene } from '../../scenes/ch1/l4/PackingScene.tsx';
 import { ReplicationScene } from '../../scenes/ch1/l4/ReplicationScene.tsx';
 import { lesson4Fr } from '../../content/fr/ch1/l4-adn.ts';
