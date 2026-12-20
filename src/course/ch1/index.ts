@@ -1,0 +1,48 @@
+import type { ChapterDefinition, LessonDefinition } from '../types.ts';
+import { chapter1Fr, pendingLessonTitlesFr } from '../../content/fr/ch1/chapter.ts';
+import { lesson1 } from './l1-cancer.ts';
+
+/*
+ * A lesson not ported yet: it appears in the lesson bar with its title and shows a
+ * "port in progress" notice. Removed lesson by lesson in phases 2 and 3.
+ */
+function pendingLesson(id: keyof typeof pendingLessonTitlesFr): LessonDefinition {
+  return {
+    id,
+    scenes: {},
+    steps: [],
+    content: {
+      fr: { title: pendingLessonTitlesFr[id], steps: [], scenes: {} },
+    },
+  };
+}
+
+export const chapter1: ChapterDefinition = {
+  id: 'ch1',
+  number: 1,
+  lessons: [
+    lesson1,
+    pendingLesson('atomes'),
+    pendingLesson('familles'),
+    pendingLesson('adn'),
+    pendingLesson('code'),
+    pendingLesson('proteines'),
+    pendingLesson('mutations'),
+    pendingLesson('bilan'),
+  ],
+  sources: [
+    'nci-what-is-cancer',
+    'acs-genes-and-cancer',
+    'nhgri-genomics-guide',
+    'alberts-cell-chemistry',
+    'sender-milo-2021-cell-replacement',
+    'bianconi-2013-cell-count',
+    'ganai-johansson-dna-fidelity',
+    'clinvar-kras-g12v',
+    'frontiers-2019-ras-codons',
+    'pdb101',
+  ],
+  content: {
+    fr: chapter1Fr,
+  },
+};
