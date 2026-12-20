@@ -1,0 +1,38 @@
+/* Design tokens, copied from the prototype. Light and dark values in one place. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0d1120);
+  --ink: light-dark(#141726, #eceef6);
+  --mut: light-dark(#4b516a, #a9b0c7);
+  --pan: light-dark(#eef1fa, #161b2e);
+  --pan2: light-dark(#ffffff, #1f2542);
+  --line: light-dark(#d3d9ea, #2d3456);
+
+  /* cobalt: main colour */
+  --co: light-dark(#1b3db4, #7d97ff);
+  --band: light-dark(#1b3db4, #14256b);
+
+  /* magenta: accent, mutations, danger */
+  --acc: light-dark(#d10f58, #ff4f8e);
+
+  /* DNA bases */
+  --A: #1f9a57;
+  --T: #e07a00;
+  --G: #7a4cc2;
+  --C: #1c7ed6;
+
+  --ok: light-dark(#137a43, #4fd18b);
+  --cell: light-dark(#fde7ef, #3a2131);
+  --water: light-dark(#d6e6ff, #1c2c55);
+  --bad: light-dark(#ffc9da, #5a1c35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,23 @@
+/* Cells of the tissue scene, copied from the prototype's inline style. */
+
+.tissue-cell .tissue-membrane {
+  fill: var(--cell);
+  stroke: #d98aa8;
+  stroke-width: 2;
+  transition: fill 0.6s, stroke 0.6s;
+}
+
+.tissue-cell .tissue-nucleus {
+  fill: #a04a76;
+  transition: fill 0.6s;
+}
+
+.tissue-cell.bad .tissue-membrane {
+  fill: var(--bad);
+  stroke: var(--acc);
+  stroke-width: 3;
+}
+
+.tissue-cell.bad .tissue-nucleus {
+  fill: var(--acc);
+}
