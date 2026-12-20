@@ -18,3 +18,8 @@ export const HelixScene = lazy(async () => {
   const module = await import('./ch1/l4/HelixScene.tsx');
   return { default: module.HelixScene };
 });
+
+export const FoldScene = lazy(async () => {
+  const module = await import('./ch1/l6/FoldScene.tsx');
+  return { default: module.FoldScene };
+});
