@@ -61,7 +61,7 @@ tests/e2e/             Playwright smoke test
    - puts all motion in `useSceneBag(rootRef, active, stepKey, (bag) => { … })`: this function is the prototype's `enter(mode)`; its returned cleanup is `leave`;
    - creates tweens, timelines and timers through `bag` (or plain `gsap` calls made synchronously inside the enter function), so everything stops on step change;
    - exposes button actions through a `controlsRef` set inside enter (see `ZoomScene`);
-   - reads `mode` only inside enter.
+   - may render from `mode` (a hidden scene keeps the mode of the last step that showed it).
 2. **Content** — `src/content/fr/<chapter>/<lesson>.ts`: `LessonContent<{ sceneKey: SceneLabels; … }>` with the title, the steps (`title`, `body` in Markdown, optional `tryIt` and `keep`) and the labels of each scene. Copy French text verbatim from the prototype.
 3. **Structure** — `src/course/<chapter>/<lesson>.ts`: the lesson id (URL slug, same in all locales), its scenes, and its steps (`scene`, optional `mode`, `sources`).
 4. **Register it** in `src/course/<chapter>/index.ts`, replacing its `pendingLesson(...)` entry.
