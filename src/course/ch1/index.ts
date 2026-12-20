@@ -6,6 +6,7 @@ import { lesson3 } from './l3-familles.ts';
 import { lesson4 } from './l4-adn.ts';
 import { lesson5 } from './l5-code.ts';
 import { lesson6 } from './l6-proteines.ts';
+import { lesson7 } from './l7-mutations.ts';
 
 /*
  * A lesson not ported yet: it appears in the lesson bar with its title and shows a
@@ -32,7 +33,7 @@ export const chapter1: ChapterDefinition = {
     lesson4,
     lesson5,
     lesson6,
-    pendingLesson('mutations'),
+    lesson7,
     pendingLesson('bilan'),
   ],
   sources: [

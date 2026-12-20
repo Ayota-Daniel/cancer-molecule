@@ -1,0 +1,26 @@
+/* Codons 10 to 14 of KRAS; on narrow screens only 11 to 13 (prototype values). */
+
+.kras-lab-codons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kras-lab-box {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--pan2);
+}
+
+@media (max-width: 560px) {
+  .kras-lab-codons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kras-lab-codons .edge {
+    display: none;
+  }
+}
