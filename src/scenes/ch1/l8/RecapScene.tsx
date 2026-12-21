@@ -2,6 +2,8 @@ import { useRef, type ReactNode } from 'react';
 import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
+import { labelSize } from '../../shared/labelSize.ts';
+import './RecapScene.css';
 
 /* Lesson 8, step 1: the whole chain in one picture, from atoms to the cell, with a pulse running along it. */
 
@@ -99,10 +101,16 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
             <g key={stage.name}>
               <circle cx={stageX(index)} cy="120" r="38" fill="var(--pan2)" stroke="var(--co)" strokeWidth="3" />
               <g transform={`translate(${stageX(index)} 120)`}>{ICONS[index]}</g>
-              <text x={stageX(index)} y="186" textAnchor="middle" className="lbl2">
+              <text x={stageX(index)} y="186" textAnchor="middle" className="lbl2 recap-name">
                 {stage.name}
               </text>
-              <text x={stageX(index)} y={index % 2 === 1 ? 230 : 208} textAnchor="middle" className="lbl" style={{ fontSize: 12 }}>
+              <text
+                x={stageX(index)}
+                y={index % 2 === 1 ? 230 : 208}
+                textAnchor="middle"
+                className="lbl only-wide"
+                style={{ fontSize: labelSize(12) }}
+              >
                 {stage.detail}
               </text>
             </g>

@@ -114,10 +114,10 @@ function AminoAcidDrawing({ x, name, length, color }: { x: number; name: string;
       <line x1={x} y1="150" x2={x} y2={150 - 16 - length} stroke={color} strokeWidth="10" strokeLinecap="round" />
       <circle cx={x} cy={150 - 22 - length} r="9" fill={color} />
       <rect x={x - 26} y="138" width="52" height="24" rx="12" fill="var(--co)" />
-      <text x={x - 18} y="155" className="lbl" style={{ fill: '#fff' }}>
+      <text x={x - 18} y="155" className="lbl keep-size" style={{ fill: '#fff' }}>
         N
       </text>
-      <text x={x + 12} y="155" className="lbl" style={{ fill: '#fff' }}>
+      <text x={x + 12} y="155" className="lbl keep-size" style={{ fill: '#fff' }}>
         C
       </text>
       <text x={x} y="196" textAnchor="middle" className="lbl2">

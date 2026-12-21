@@ -127,22 +127,33 @@ export function BohrScene({ active, stepKey, labels }: SceneProps<object, BohrLa
           <AtomDrawing key={key} elementKey={key} visible={key === 'C'} />
         ))}
 
-        <text x="420" y="92" className="big">
-          {`${labels.elementNames[shown]} (${shown})`}
-        </text>
-        <text x="420" y="130" className="lbl2">
-          {labels.particles(element.protons, element.neutrons)}
-        </text>
-        <text x="420" y="160" className="lbl2">
-          {labels.electrons(element.protons)}
-        </text>
-        <text x="420" y="200" className="lbl">
-          {labels.outerShell(outer, capacity)}
-        </text>
-        <text x="420" y="300" className="lbl2" style={{ fill: 'var(--acc)' }}>
-          {labels.missing(element.missing)}
-        </text>
+        <g className="only-wide">
+          <text x="420" y="92" className="big">
+            {`${labels.elementNames[shown]} (${shown})`}
+          </text>
+          <text x="420" y="130" className="lbl2">
+            {labels.particles(element.protons, element.neutrons)}
+          </text>
+          <text x="420" y="160" className="lbl2">
+            {labels.electrons(element.protons)}
+          </text>
+          <text x="420" y="200" className="lbl">
+            {labels.outerShell(outer, capacity)}
+          </text>
+          <text x="420" y="300" className="lbl2" style={{ fill: 'var(--acc)' }}>
+            {labels.missing(element.missing)}
+          </text>
+        </g>
       </svg>
+
+      {/* Phones: the same information as plain text, too long to fit beside the atom. */}
+      <div className="only-phone phone-legend">
+        <p className="phone-legend-title">{`${labels.elementNames[shown]} (${shown})`}</p>
+        <p>{labels.particles(element.protons, element.neutrons)}</p>
+        <p>{labels.electrons(element.protons)}</p>
+        <p>{labels.outerShell(outer, capacity)}</p>
+        <p style={{ color: 'var(--acc)', fontWeight: 700 }}>{labels.missing(element.missing)}</p>
+      </div>
 
       <div className="ctl">
         {ELEMENT_KEYS.map((key) => (

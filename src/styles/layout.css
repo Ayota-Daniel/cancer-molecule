@@ -112,6 +112,22 @@ nav.lessons .row {
   }
 }
 
+/*
+ * Phones: drawings are shown at about half their size, so their labels are made
+ * 1.6 times bigger (from 6–7 px to about 10–11 px on a 360 px screen) and the
+ * stage gives the drawing a little more room.
+ */
+@media (max-width: 560px) {
+  .stage {
+    padding: 8px;
+  }
+
+  /* Only drawings: HTML text in the stage (quiz, figures, buttons) is already at real size. */
+  .stage svg {
+    --label-boost: 1.6;
+  }
+}
+
 .stage {
   background: var(--pan);
   border-radius: 20px;

@@ -1,0 +1,6 @@
+/* Phones: neighbouring stop names would touch at full boost. */
+@media (max-width: 560px) {
+  .map-stop-name {
+    --label-boost: 1.35;
+  }
+}

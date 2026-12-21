@@ -11,6 +11,7 @@ import {
   type CodonMeaning,
 } from '../../../genetics/geneticCode.ts';
 import { BASE_COLOR } from '../../shared/colors.ts';
+import { labelSize } from '../../shared/labelSize.ts';
 import './CodonWheelScene.css';
 
 /*
@@ -214,7 +215,7 @@ function RingLetters() {
   for (let i = 0; i < 4; i++) {
     const first = labelPosition(26, angle(i + 0.5, 4));
     letters.push(
-      <text key={`1-${i}`} {...first} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: 18 }}>
+      <text key={`1-${i}`} {...first} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: labelSize(18) }}>
         {ORDER[i]}
       </text>,
     );
@@ -222,7 +223,7 @@ function RingLetters() {
       const k = i * 4 + j;
       const second = labelPosition(69, angle(k + 0.5, 16));
       letters.push(
-        <text key={`2-${k}`} {...second} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: 14 }}>
+        <text key={`2-${k}`} {...second} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: labelSize(14) }}>
           {ORDER[j]}
         </text>,
       );
@@ -234,7 +235,7 @@ function RingLetters() {
             key={`3-${n}`}
             {...third}
             textAnchor="middle"
-            className="lbl"
+            className="lbl keep-size"
             style={{ fill: '#fff', fontSize: 10, pointerEvents: 'none' }}
           >
             {ORDER[m]}

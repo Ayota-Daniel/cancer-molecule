@@ -157,7 +157,7 @@ export function TranslationScene({ active, stepKey, labels }: SceneProps<object,
                 return (
                   <g key={k}>
                     <rect x={x} y="228" width="17" height="17" rx="4" fill={BASE_COLOR[base as RnaBase]} />
-                    <text x={x + 8.5} y="241" textAnchor="middle" className="lbl" style={{ fill: '#fff', fontSize: 11 }}>
+                    <text x={x + 8.5} y="241" textAnchor="middle" className="lbl keep-size" style={{ fill: '#fff', fontSize: 11 }}>
                       {base}
                     </text>
                   </g>

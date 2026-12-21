@@ -64,7 +64,8 @@ tests/e2e/             Playwright smoke test
    - exposes button actions through a `controlsRef` set inside enter (see `ZoomScene`);
    - may render from `mode` (a hidden scene keeps the mode of the last step that showed it);
    - for 3D: renders `<Viewer3D active={active} handleRef={viewerRef} />` and draws with the builders in `src/three/` (`buildMolecule`, `buildHelix`). A 3D scene is registered in `src/scenes/lazy3d.ts` and imported from there, so three.js loads only when needed;
-   - uses `bag.untracked(...)` only for an animation that must finish even if the step changes (see `HelixScene`).
+   - uses `bag.untracked(...)` only for an animation that must finish even if the step changes (see `HelixScene`);
+   - stays readable on a 360 px phone: drawing labels use the `lbl`, `lbl2`, `big` classes or `labelSize(units)`, which grow 1.6× on phones (`--label-boost`); letters inside a shape get `keep-size`; labels that would collide or be cut move below the drawing with `only-wide` / `only-phone` (see `BohrScene`). Check with `node scripts/measure-labels.mjs` and `node scripts/stage-shots.mjs <dir>` (dev server running).
 2. **Content** — `src/content/fr/<chapter>/<lesson>.ts`: `LessonContent<{ sceneKey: SceneLabels; … }>` with the title, the steps (`title`, `body` in Markdown, optional `tryIt` and `keep`) and the labels of each scene. Copy French text verbatim from the prototype.
 3. **Structure** — `src/course/<chapter>/<lesson>.ts`: the lesson id (URL slug, same in all locales), its scenes, and its steps (`scene`, optional `mode`, `sources`).
 4. **Register it** in `src/course/<chapter>/index.ts`, replacing its `pendingLesson(...)` entry.

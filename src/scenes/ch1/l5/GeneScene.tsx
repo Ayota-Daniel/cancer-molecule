@@ -3,6 +3,7 @@ import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
 import { Figures, type Figure } from '../../shared/Figures.tsx';
+import './GeneScene.css';
 
 /* Lesson 5, step 1: zoom from chromosome 12 to the KRAS gene: promoter, exons and introns (schematic). */
 
@@ -65,7 +66,7 @@ export function GeneScene({ active, stepKey, labels }: SceneProps<object, GeneLa
             <line x1="90" y1="40" x2="40" y2="150" />
           </g>
           <rect x="70" y="112" width="16" height="12" fill="var(--acc)" rx="3" />
-          <text x="65" y="182" textAnchor="middle" className="lbl">
+          <text x="65" y="182" textAnchor="middle" className="lbl gene-chromosome-label">
             {labels.chromosome}
           </text>
         </g>
@@ -84,6 +85,12 @@ export function GeneScene({ active, stepKey, labels }: SceneProps<object, GeneLa
           {labels.geneTitle}
         </text>
       </svg>
+
+      {/* Phones: the part names would collide under the gene, so they become a legend. */}
+      <p className="only-phone phone-legend">
+        <span style={{ color: 'var(--ok)' }}>↱</span> {labels.promoter} · <span style={{ color: 'var(--co)' }}>■</span>{' '}
+        {labels.exon} · <span style={{ color: 'var(--mut)' }}>⌃</span> {labels.intron}
+      </p>
       <Figures figures={labels.figures} />
     </div>
   );
@@ -96,7 +103,7 @@ function GenePartDrawing({ part, labels }: { part: GenePart; labels: GeneLabels 
     return (
       <g className="gene-part">
         <path d={`M${x} 250 L${x + width / 2} 236 L${x + width} 250`} fill="none" stroke="var(--mut)" strokeWidth="3" />
-        <text x={x + width / 2} y="290" textAnchor="middle" className="lbl">
+        <text x={x + width / 2} y="290" textAnchor="middle" className="lbl only-wide">
           {labels.intron}
         </text>
       </g>
@@ -107,7 +114,7 @@ function GenePartDrawing({ part, labels }: { part: GenePart; labels: GeneLabels 
     return (
       <g className="gene-part">
         <path d={`M${x} 250 v-34 h30 m-8 -7 l8 7 l-8 7`} fill="none" stroke="var(--ok)" strokeWidth="3.5" />
-        <text x={x + 10} y="290" textAnchor="middle" className="lbl">
+        <text x={x + 10} y="290" textAnchor="middle" className="lbl only-wide">
           {labels.promoter}
         </text>
       </g>
@@ -117,7 +124,7 @@ function GenePartDrawing({ part, labels }: { part: GenePart; labels: GeneLabels 
   return (
     <g className="gene-part">
       <rect x={x} y="236" width={width} height="28" rx="6" fill="var(--co)" />
-      <text x={x + width / 2} y="290" textAnchor="middle" className="lbl2">
+      <text x={x + width / 2} y="290" textAnchor="middle" className="lbl2 only-wide">
         {labels.exon}
       </text>
     </g>

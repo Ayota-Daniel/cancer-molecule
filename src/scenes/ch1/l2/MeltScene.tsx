@@ -104,16 +104,24 @@ export function MeltScene({ active, stepKey, labels }: SceneProps<object, MeltLa
             <BasePair key={index} base={base} x={pairX(index)} />
           ))}
         </g>
-        <text className="lbl" x="560" y="74">
-          {labels.covalentLegend}
-        </text>
-        <text className="lbl" x="560" y="119">
-          {labels.hydrogenLegend}
-        </text>
-        <text className="lbl" x="560" y="164">
-          {labels.covalentLegend}
-        </text>
+        <g className="only-wide">
+          <text className="lbl" x="560" y="74">
+            {labels.covalentLegend}
+          </text>
+          <text className="lbl" x="560" y="119">
+            {labels.hydrogenLegend}
+          </text>
+          <text className="lbl" x="560" y="164">
+            {labels.covalentLegend}
+          </text>
+        </g>
       </svg>
+
+      {/* Phones: the legend no longer fits at the right of the strands. */}
+      <p className="only-phone phone-legend">
+        <span style={{ color: 'var(--ink)' }}>━</span> {labels.covalentLegend} ·{' '}
+        <span style={{ color: 'var(--mut)' }}>┆</span> {labels.hydrogenLegend}
+      </p>
 
       <div className="ctl">
         <label htmlFor="melt-temperature" className="f">

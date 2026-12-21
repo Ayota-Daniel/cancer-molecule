@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
@@ -30,6 +30,10 @@ const LEVEL_FOCUS: Array<[number, number]> = [
 ];
 
 const LEVEL_COUNT = LEVEL_FOCUS.length;
+
+/* The label pill is at least as wide as in the prototype, wider if its text needs it (bigger labels on phones). */
+const PILL_MIN_WIDTH = 190;
+const PILL_PADDING = 16;
 
 interface ZoomControls {
   goTo: (level: number) => void;
@@ -118,6 +122,20 @@ export function ZoomScene({ active, stepKey, labels }: SceneProps<object, ZoomLa
     };
   });
 
+  const pillRef = useRef<SVGRectElement>(null);
+  const pillTextRef = useRef<SVGTextElement>(null);
+
+  // Fit the pill to its text after each change of level.
+  useLayoutEffect(() => {
+    const pill = pillRef.current;
+    const text = pillTextRef.current;
+    if (pill === null || text === null) {
+      return;
+    }
+    const width = Math.max(PILL_MIN_WIDTH, text.getBBox().width + 2 * PILL_PADDING);
+    pill.setAttribute('width', String(width));
+  });
+
   const shown = labels.levels[shownLevel];
   const drawings = [
     <BodyPanel />,
@@ -142,8 +160,8 @@ export function ZoomScene({ active, stepKey, labels }: SceneProps<object, ZoomLa
           </g>
         ))}
         <g>
-          <rect x="12" y="340" width="190" height="34" rx="17" fill="var(--pan2)" />
-          <text x="28" y="362" className="lbl2">
+          <rect ref={pillRef} x="12" y="340" width={PILL_MIN_WIDTH} height="34" rx="17" fill="var(--pan2)" />
+          <text ref={pillTextRef} x="28" y="362" className="lbl2">
             {`${shown.name} · ${shown.scale}`}
           </text>
         </g>

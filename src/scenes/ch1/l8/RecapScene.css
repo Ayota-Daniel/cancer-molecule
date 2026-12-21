@@ -1,0 +1,6 @@
+/* Phones: the stage names would touch each other at full boost. */
+@media (max-width: 560px) {
+  .recap-name {
+    --label-boost: 1.25;
+  }
+}
