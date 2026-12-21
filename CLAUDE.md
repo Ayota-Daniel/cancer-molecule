@@ -31,11 +31,13 @@ The architecture is explained in `docs/ARCHITECTURE.md`. The original brief is `
 npm install            # once
 npm run dev            # dev server, also reachable from a phone on the same network (see "Network" URL)
 npm test               # Vitest: pure logic and content checks
-npm run test:e2e       # Playwright smoke test (builds first); needs `npx playwright install chromium` once
+npm run test:e2e       # Playwright smoke test on the production build (desktop, phone, reduced motion, axe audit)
+npm run test:e2e:dev   # the same against the dev server (reuses a running `npm run dev`): React reports more mistakes there
 npm run build          # type-check + production build into dist/
 ```
 
-Definition of done for a phase: `npm run build`, `npm test` and `npm run test:e2e` pass (desktop and phone), `PROJECT_STATE.md` updated.
+Definition of done for a phase: `npm run build`, `npm test`, `npm run test:e2e` and `npm run test:e2e:dev` pass, `PROJECT_STATE.md` updated.
+Steps added on purpose (not in the prototype) are listed in `ADDED_STEPS` (`src/content/approvedTextChanges.ts`); owner-approved text changes in `APPROVED_TEXT_CHANGES`.
 
 ## Where things are
 
@@ -48,6 +50,8 @@ src/scenes/            scene components, grouped by chapter and lesson; shared h
 src/engine/            routing, page layout, stage, step text, navigation, progress
 src/animation/         scene bag (GSAP + timers cleanup) and the useSceneBag hook
 src/three/             3D: Viewer3D component, viewer, builders, molecule coordinates
+src/protein/           real protein structures: ProteinViewer (3Dmol.js); PDB files in public/pdb
+scripts/               dev tools: measure-labels, stage-shots (phone readability), trim-pdb
 src/markdown/          the small Markdown renderer
 src/genetics/          genetic code and mutation logic (pure, tested)
 src/i18n/              locales and interface strings
