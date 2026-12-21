@@ -28,6 +28,7 @@ Last update: 2026-12-21, end of phase 4 (branch `phase-4-polish`, from `main`; p
 - **Phone readability (phase 4):** labels 1.6× bigger in drawings under 560 px; simplified layouts (labels below the drawing) only where they would collide or be cut. Desktop unchanged.
 - **Protein viewer: 3Dmol.js** (BSD-3), lazy-loaded; NGL and Mol* rejected (heavier, harder to read). PDB files bundled in `public/pdb`, trimmed by `scripts/trim-pdb.mjs`.
 - **Steps added on purpose** are listed in `ADDED_STEPS`; their text is new (not from the prototype) and needs the owner's approval.
+- **Lesson 7, step 7 "KRAS en vrai"**: text approved as is by the owner (2026-12-21).
 
 ## IMPLEMENTED
 
@@ -51,7 +52,7 @@ Last update: 2026-12-21, end of phase 4 (branch `phase-4-polish`, from `main`; p
 
 - Phase 4:
   - Phone readability: `--label-boost`, `labelSize()`, `keep-size`, `only-wide` / `only-phone`; phone layouts for the Bohr atom, DNA melting, gene structure, cell composition; less boost for map and recap names; re-anchored "Divise-toi !" and "chromosome 12"; zoom pill fits its text. `docs/phone-before-after.png` shows 12 scenes before/after.
-  - Real KRAS: `ProteinViewer`, PDB 4OBE (KRAS–GDP) and 6OIM (KRAS G12C + sotorasib), new lesson 7 step 7 "KRAS en vrai : la protéine en 3D" (**draft text**), sources RCSB 4OBE, RCSB 6OIM, Canon et al. 2019.
+  - Real KRAS: `ProteinViewer`, PDB 4OBE (KRAS–GDP) and 6OIM (KRAS G12C + sotorasib), new lesson 7 step 7 "KRAS en vrai : la protéine en 3D" (new text, approved by the owner on 2026-12-21), sources RCSB 4OBE, RCSB 6OIM, Canon et al. 2019.
   - Accessibility: keyboard for 3D views and the codon wheel, arrow keys owned by focused scene elements, step announcements, live scene messages, group roles, reduced-motion fix in the recap.
   - Tests: axe on every step, keyboard test, reduced-motion walk, `test:e2e:dev`.
 
@@ -118,7 +119,7 @@ All listed in `src/content/approvedTextChanges.ts` with their reasons; the verba
 
 ### Phase 4 — waiting for the owner
 
-- **Draft text to approve:** lesson 7, step 7 "KRAS en vrai : la protéine en 3D" (body, À toi de jouer, À retenir, scene notes and caption). Written in phase 4, not from the prototype. Claims checked: Gly12 within 0.32 nm of GDP and Cys12 bound to the drug (computed from the PDB files), covalent inhibitor of the G12C cysteine (Canon et al. 2019 abstract), "KRAS tient un GDP" in 6OIM (ligands listed by RCSB). Not claimed: "the drug locks KRAS OFF" (no source read says it in those words).
+- ~~Draft text to approve~~ **Approved as is by the owner on 2026-12-21:** lesson 7, step 7 "KRAS en vrai : la protéine en 3D" (body, À toi de jouer, À retenir, scene notes and caption). Written in phase 4, not from the prototype. Claims checked: Gly12 within 0.32 nm of GDP and Cys12 bound to the drug (computed from the PDB files), covalent inhibitor of the G12C cysteine (Canon et al. 2019 abstract), "KRAS tient un GDP" in 6OIM (ligands listed by RCSB). Not claimed: "the drug locks KRAS OFF" (no source read says it in those words).
 - Per-scene text descriptions for screen readers (one sentence per scene, new prose) are not written: scenes have their `aria-label` and their live messages. Proposal for later if wanted.
 - Phone legends replace the slide-in animation of the cell-composition list on phones (static list).
 - On phones, the transcription scene's "brin codant" label can be crossed by the curling RNA for a moment (as in the prototype, more visible with bigger labels).

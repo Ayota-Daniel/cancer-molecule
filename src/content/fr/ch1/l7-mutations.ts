@@ -110,7 +110,7 @@ Longtemps, KRAS a été jugé « impossible à cibler ». Depuis 2021, des médi
       keep: 'KRAS bloqué sur ON = ordre de division permanent.',
     },
     {
-      // Added in phase 4, not in the prototype: draft written for the owner's review.
+      // Added in phase 4, not in the prototype: new text, approved as is by the owner (2026-12-21).
       title: 'KRAS en vrai : la protéine en 3D',
       body: `
 Jusqu’ici, KRAS était un rond sur un schéma. Voici sa vraie forme, mesurée atome par atome par **cristallographie aux rayons X** et rendue publique dans la **Protein Data Bank** (PDB), la grande base de données des structures de protéines.
