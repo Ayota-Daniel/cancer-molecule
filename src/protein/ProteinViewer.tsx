@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { getUi } from '../i18n/ui.ts';
 import { useCourseLocation } from '../engine/CourseLocation.tsx';
 import { isWebGlAvailable } from '../three/webgl.ts';
@@ -58,5 +58,32 @@ export function ProteinViewer({ active, structure }: ProteinViewerProps) {
     );
   }
 
-  return <div ref={hostRef} className="v3d" style={{ position: 'relative' }} />;
+  // Keyboard: the arrows turn the protein by 15° (and do not change step: preventDefault).
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
+    const turn = KEYBOARD_TURN[event.key];
+    if (turn === undefined || viewerRef.current === null) {
+      return;
+    }
+    viewerRef.current.rotate(turn.degrees, turn.axis);
+    event.preventDefault();
+  }
+
+  return (
+    <div
+      ref={hostRef}
+      className="v3d"
+      style={{ position: 'relative' }}
+      tabIndex={0}
+      role="img"
+      aria-label={getUi(locale).rotate3d}
+      onKeyDown={handleKeyDown}
+    />
+  );
 }
+
+const KEYBOARD_TURN: Record<string, { degrees: number; axis: 'x' | 'y' }> = {
+  ArrowLeft: { degrees: -15, axis: 'y' },
+  ArrowRight: { degrees: 15, axis: 'y' },
+  ArrowUp: { degrees: -15, axis: 'x' },
+  ArrowDown: { degrees: 15, axis: 'x' },
+};

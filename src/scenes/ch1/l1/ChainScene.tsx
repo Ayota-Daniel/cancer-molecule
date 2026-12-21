@@ -212,7 +212,7 @@ export function ChainScene({ active, stepKey, labels }: SceneProps<object, Chain
           {broken ? labels.repair : labels.introduceError}
         </button>
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

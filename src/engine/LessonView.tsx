@@ -39,7 +39,7 @@ export function LessonView(props: LessonViewProps) {
   return (
     <div className="wrap lesson">
       <div className="stagewrap">
-        <section className="stage" aria-live="polite">
+        <section className="stage" aria-label={ui.sceneRegion}>
           {step === undefined ? (
             <p className="pending-lesson">{ui.pendingLesson}</p>
           ) : (
@@ -59,6 +59,11 @@ export function LessonView(props: LessonViewProps) {
           currentStepIndex={stepIndex}
           seen={seen}
         />
+        {stepContent !== undefined && (
+          <p className="sr-only" aria-live="polite">
+            {ui.stepLabel(stepIndex + 1, stepContent.title)}
+          </p>
+        )}
         {step !== undefined && stepContent !== undefined && (
           <StepText locale={locale} stepIndex={stepIndex} content={stepContent} sourceIds={step.sources ?? []} />
         )}

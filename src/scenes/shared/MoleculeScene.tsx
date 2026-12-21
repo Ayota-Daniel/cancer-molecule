@@ -120,7 +120,7 @@ export function MoleculeScene({ active, stepKey, mode, labels }: SceneProps<Mole
         ))}
       </div>
 
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
       <p className="cap">{labels.caption}</p>
     </div>
   );

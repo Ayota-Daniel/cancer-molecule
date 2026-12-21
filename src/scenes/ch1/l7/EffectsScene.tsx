@@ -172,7 +172,9 @@ export function EffectsScene({ active, stepKey, labels }: SceneProps<object, Eff
         <b ref={nameRef} className="f" style={{ fontSize: 26, color: verdict.harmful ? 'var(--acc)' : 'var(--ok)' }}>
           {verdict.name}
         </b>
-        <span style={{ fontSize: 16 }}>{verdict.message}</span>
+        <span style={{ fontSize: 16 }} aria-live="polite">
+          {verdict.message}
+        </span>
       </div>
     </div>
   );

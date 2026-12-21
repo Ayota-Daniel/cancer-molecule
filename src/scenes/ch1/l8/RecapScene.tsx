@@ -67,8 +67,8 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
   useSceneBag(rootRef, active, stepKey, (bag) => {
     function play(): void {
       bag.kill();
-      bag
-        .timeline()
+      const timeline = bag.timeline();
+      timeline
         .fromTo(
           pathRef.current,
           { attr: { 'stroke-dasharray': `${PATH_LENGTH} ${PATH_LENGTH}` }, strokeDashoffset: PATH_LENGTH },
@@ -79,9 +79,12 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
           { scale: 0, transformOrigin: '50% 30%' },
           { scale: 1, stagger: 0.37, duration: 0.5, ease: 'back.out(2.5)' },
           0,
-        )
-        .set(pulseRef.current, { opacity: 1, attr: { cx: 60 } })
-        .to(pulseRef.current, { attr: { cx: 580 }, duration: 2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.6 });
+        );
+      if (!reduceMotion) {
+        timeline
+          .set(pulseRef.current, { opacity: 1, attr: { cx: 60 } })
+          .to(pulseRef.current, { attr: { cx: 580 }, duration: 2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.6 });
+      }
     }
 
     controlsRef.current = { play };

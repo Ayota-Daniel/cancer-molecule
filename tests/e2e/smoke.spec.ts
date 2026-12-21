@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
 
 /*
  * Opens every step of every lesson and fails on:
@@ -185,4 +186,51 @@ test('going back and forth between 3D lessons releases WebGL contexts', async ({
   // Only the canvases of the current lesson remain in the page.
   await expect(page.locator('canvas')).toHaveCount(1);
   expect(warnings).toEqual([]);
+});
+
+test('no WCAG A/AA violation found by axe on any step', async ({ page }, testInfo) => {
+  // Once is enough: the page structure is the same at both widths.
+  test.skip(testInfo.project.name !== 'desktop', 'run on desktop only');
+  const problems: string[] = [];
+
+  for (const lessonPath of await lessonPaths(page)) {
+    await page.goto(lessonPath);
+    const stepCount = Math.max(await page.locator('.dots a').count(), 1);
+    for (let step = 1; step <= stepCount; step++) {
+      const path = lessonPath.replace(/\/\d+$/, `/${step}`);
+      await page.goto(path);
+      await page.waitForTimeout(SETTLE_MS);
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      for (const violation of results.violations) {
+        problems.push(`${path}: ${violation.id} (${violation.nodes.length})`);
+      }
+    }
+  }
+
+  expect(problems).toEqual([]);
+});
+
+test('scene elements that use the arrow keys do not change step', async ({ page }) => {
+  // Codon wheel: arrows move between codons, Enter translates.
+  await page.goto('/fr/ch1/code/4');
+  const firstCodon = page.locator('.layer.on .codon-slice[tabindex="0"]');
+  await firstCodon.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/fr/ch1/code/4');
+  await expect(page.locator('.layer.on .codon-slice[aria-pressed="true"]')).toHaveAttribute('aria-label', 'UUA');
+
+  // 3D view: arrows turn the model.
+  await page.goto('/fr/ch1/atomes/3');
+  // The 3D scene loads lazily: wait until it has drawn, not the empty placeholder.
+  await expect(page.locator('.layer.on .v3d canvas')).toHaveCount(1);
+  await page.locator('.layer.on .v3d').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL('/fr/ch1/atomes/3');
+
+  // Elsewhere, arrows still change step.
+  await page.locator('h3.step-title').click();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL('/fr/ch1/atomes/4');
 });

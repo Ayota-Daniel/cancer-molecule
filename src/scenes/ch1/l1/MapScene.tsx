@@ -69,7 +69,7 @@ export function MapScene({ active, stepKey, labels }: SceneProps<object, MapLabe
 
   return (
     <div ref={rootRef}>
-      <svg viewBox="0 0 640 330" role="img" aria-label={labels.ariaLabel}>
+      <svg viewBox="0 0 640 330" role="group" aria-label={labels.ariaLabel}>
         <path
           ref={pathRef}
           d={PATH_D}
@@ -89,7 +89,6 @@ export function MapScene({ active, stepKey, labels }: SceneProps<object, MapLabe
               style={{ cursor: 'pointer' }}
               tabIndex={0}
               role="link"
-              aria-label={labels.stops[index]}
               onClick={() => openLesson(lessonId)}
               onKeyDown={(event) => handleKeyDown(event, lessonId)}
             >

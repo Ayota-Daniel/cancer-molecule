@@ -276,7 +276,7 @@ export function SignalingRelayScene({ active, stepKey, mode, labels }: SceneProp
           <span>{labels.krasState}</span>
         </div>
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

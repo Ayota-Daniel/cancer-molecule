@@ -12,3 +12,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Keyboard focus on a codon of the third ring (an outline does not show on SVG paths). */
+.codon-slice:focus-visible {
+  outline: none;
+  stroke: var(--acc);
+  stroke-width: 4px;
+  opacity: 1;
+}

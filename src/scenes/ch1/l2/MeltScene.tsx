@@ -141,7 +141,7 @@ export function MeltScene({ active, stepKey, labels }: SceneProps<object, MeltLa
         style={{ height: 10, borderRadius: 5, background: 'linear-gradient(90deg,var(--C),var(--acc))' }}
         aria-hidden="true"
       />
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

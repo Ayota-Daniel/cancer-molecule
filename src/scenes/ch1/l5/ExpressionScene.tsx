@@ -105,7 +105,7 @@ export function ExpressionScene({ active, stepKey, labels }: SceneProps<object, 
           <GeneRow key={gene} gene={gene} geneIndex={geneIndex} />
         ))}
       </div>
-      <p className="msg">{labels.summary(labels.cells[cell], genesOn)}</p>
+      <p className="msg" aria-live="polite">{labels.summary(labels.cells[cell], genesOn)}</p>
     </div>
   );
 }

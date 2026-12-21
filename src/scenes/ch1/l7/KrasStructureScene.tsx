@@ -42,7 +42,7 @@ export function KrasStructureScene({ active, labels }: SceneProps<object, KrasSt
           </button>
         ))}
       </div>
-      <p className="msg">{labels.notes[shown]}</p>
+      <p className="msg" aria-live="polite">{labels.notes[shown]}</p>
       <p className="cap">
         <span style={{ color: 'var(--acc)' }}>●</span> {labels.legend.position12} ·{' '}
         <span style={{ color: '#e07a00' }}>▬</span> {labels.legend.nucleotide}

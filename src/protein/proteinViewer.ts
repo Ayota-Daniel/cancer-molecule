@@ -18,6 +18,8 @@ export interface ProteinStructure {
 
 export interface ProteinViewerHandle {
   show: (structure: ProteinStructure) => Promise<void>;
+  /* Turns the protein by `degrees` around the screen's x or y axis (keyboard). */
+  rotate: (degrees: number, axis: 'x' | 'y') => void;
   start: () => void;
   stop: () => void;
   dispose: () => void;
@@ -75,6 +77,11 @@ export function createProteinViewer(host: HTMLElement): ProteinViewerHandle {
     }
   }
 
+  function rotate(degrees: number, axis: 'x' | 'y'): void {
+    viewer.rotate(degrees, axis);
+    viewer.render();
+  }
+
   function startSpinning(): void {
     if (!reduceMotion) {
       viewer.spin('y', 0.4);
@@ -103,5 +110,5 @@ export function createProteinViewer(host: HTMLElement): ProteinViewerHandle {
     host.replaceChildren();
   }
 
-  return { show, start, stop, dispose };
+  return { show, rotate, start, stop, dispose };
 }
