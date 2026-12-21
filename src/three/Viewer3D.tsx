@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { getUi } from '../i18n/ui.ts';
 import { useCourseLocation } from '../engine/CourseLocation.tsx';
-import { createViewer, isWebGlAvailable, type Viewer, type ViewerHandle } from './viewer.ts';
+import { createViewer, type Viewer, type ViewerHandle } from './viewer.ts';
+import { isWebGlAvailable } from './webgl.ts';
 
 interface Viewer3DProps {
   /* The render loop runs only while the scene is on screen. */

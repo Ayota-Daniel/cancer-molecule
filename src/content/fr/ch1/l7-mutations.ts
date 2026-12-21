@@ -6,6 +6,7 @@ import type { RepairLabels } from '../../../scenes/ch1/l7/RepairScene.tsx';
 import type { KrasLabLabels } from '../../../scenes/ch1/l7/KrasLabScene.tsx';
 import type { SignalingRelayLabels } from '../../../scenes/ch1/shared/SignalingRelayScene.tsx';
 import type { HitsLabels } from '../../../scenes/ch1/l7/HitsScene.tsx';
+import type { KrasStructureLabels } from '../../../scenes/ch1/l7/KrasStructureScene.tsx';
 import { AMINO_ACID_NAMES_FR } from '../aminoAcids.ts';
 import { SIGNALING_RELAY_LABELS_FR } from './shared.ts';
 
@@ -18,6 +19,7 @@ type Lesson7Labels = {
   repair: RepairLabels;
   lab: KrasLabLabels;
   cascade: SignalingRelayLabels;
+  structure: KrasStructureLabels;
   hits: HitsLabels;
 };
 
@@ -108,6 +110,19 @@ Longtemps, KRAS a été jugé « impossible à cibler ». Depuis 2021, des médi
       keep: 'KRAS bloqué sur ON = ordre de division permanent.',
     },
     {
+      // Added in phase 4, not in the prototype: draft written for the owner's review.
+      title: 'KRAS en vrai : la protéine en 3D',
+      body: `
+Jusqu’ici, KRAS était un rond sur un schéma. Voici sa vraie forme, mesurée atome par atome par **cristallographie aux rayons X** et rendue publique dans la **Protein Data Bank** (PDB), la grande base de données des structures de protéines.
+
+Le ruban suit la chaîne des acides aminés : les spirales sont des hélices alpha, les flèches des feuillets bêta. La **glycine 12**, en rose, touche presque le GDP que tient KRAS : moins d’un demi-nanomètre les sépare. C’est pour ça qu’une chaîne latérale plus grosse à cet endroit peut gêner GAP, comme on l’a vu.
+
+Dans la structure 6OIM, la position 12 porte une **cystéine** : c’est KRAS G12C. Le sotorasib s’accroche directement à cette cystéine, par une liaison covalente. Dans cette structure, KRAS tient un GDP : il est sur OFF, avec le médicament installé juste à côté.
+`,
+      tryIt: 'Fais tourner KRAS et trouve la position 12 en rose. Puis passe à KRAS G12C avec le sotorasib.',
+      keep: 'La vraie forme de KRAS est connue atome par atome. La position 12 touche la poche du GDP ; le sotorasib s’accroche à la cystéine de KRAS G12C.',
+    },
+    {
       title: 'Un cancer, c’est plusieurs erreurs',
       body: `
 Une seule mutation, même sur KRAS, ne suffit généralement pas. Le corps a d’autres freins : p53, l’apoptose, le système immunitaire… Un cancer apparaît quand plusieurs changements s’accumulent dans la même lignée de cellules, souvent sur de nombreuses années.
@@ -195,6 +210,16 @@ C’est pour ça que le risque augmente avec l’âge, et qu’une mutation hér
       switchNormal: 'Interrupteur KRAS : s’allume puis s’éteint',
     },
     cascade: SIGNALING_RELAY_LABELS_FR,
+    structure: {
+      buttons: { normal: 'KRAS normal (4OBE)', g12c: 'KRAS G12C + sotorasib (6OIM)' },
+      notes: {
+        normal: 'KRAS normal tenant son GDP. La glycine 12 est la sphère rose, au bord de la poche du GDP.',
+        g12c: 'KRAS G12C : la cystéine 12 (rose) est accrochée au sotorasib (jaune), juste à côté du GDP.',
+      },
+      legend: { position12: 'position 12', nucleotide: 'GDP', drug: 'sotorasib' },
+      caption:
+        'Vraies structures mesurées aux rayons X (Protein Data Bank). Fais glisser pour tourner. La protéine de 6OIM porte aussi trois petites modifications faites pour la cristallisation.',
+    },
     hits: {
       ariaLabel: 'Accumulation de mutations au fil des années',
       birth: 'naissance',

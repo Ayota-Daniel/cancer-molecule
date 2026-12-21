@@ -35,21 +35,6 @@ export interface Viewer {
 const SKY_LIGHT_INTENSITY = 0.95 * Math.PI;
 const SUN_LIGHT_INTENSITY = 0.75 * Math.PI;
 
-export function isWebGlAvailable(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
-    if (context === null) {
-      return false;
-    }
-    // Release this test context at once: browsers allow only a few live WebGL contexts.
-    context.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export function createViewer(host: HTMLElement, autoRotate: boolean): Viewer {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));

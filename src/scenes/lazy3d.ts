@@ -23,3 +23,9 @@ export const FoldScene = lazy(async () => {
   const module = await import('./ch1/l6/FoldScene.tsx');
   return { default: module.FoldScene };
 });
+
+/* 3Dmol.js (real protein structures) is loaded only for this scene. */
+export const KrasStructureScene = lazy(async () => {
+  const module = await import('./ch1/l7/KrasStructureScene.tsx');
+  return { default: module.KrasStructureScene };
+});

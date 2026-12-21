@@ -3,19 +3,38 @@
  * The verbatim test (content.test.tsx) applies them to the prototype's text before
  * comparing, so any other difference still fails. Each entry says why, with sources.
  *
+ * step: the step number in the prototype (counted from 1).
  * field: 'b' = body, 'y' = "À toi de jouer", 'k' = "À retenir" (the prototype's names).
  * from must appear exactly once in that prototype field; the test checks it.
  */
 
 export interface ApprovedTextChange {
   lessonId: string;
-  /* Counted from 1, as in the URL. */
   step: number;
   field: 'b' | 'y' | 'k';
   from: string;
   to: string;
   reason: string;
 }
+
+/*
+ * Steps that do not exist in the prototype, added on purpose. The verbatim test
+ * skips them and compares the other steps with the prototype in order.
+ * step: their number in the port, counted from 1.
+ */
+export interface AddedStep {
+  lessonId: string;
+  step: number;
+  reason: string;
+}
+
+export const ADDED_STEPS: AddedStep[] = [
+  {
+    lessonId: 'mutations',
+    step: 7,
+    reason: 'Phase 4: real KRAS structures from the Protein Data Bank (4OBE, 6OIM), asked by the brief.',
+  },
+];
 
 export const APPROVED_TEXT_CHANGES: ApprovedTextChange[] = [
   {

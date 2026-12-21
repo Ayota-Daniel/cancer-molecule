@@ -7,7 +7,7 @@ import { CHAPTERS, lessonContent } from '../course/index.ts';
 import { AVAILABLE_LOCALES } from '../i18n/locales.ts';
 import { InlineMarkdown, Markdown } from '../markdown/Markdown.tsx';
 import { isSourceId } from './sources.ts';
-import { APPROVED_TEXT_CHANGES } from './approvedTextChanges.ts';
+import { ADDED_STEPS, APPROVED_TEXT_CHANGES } from './approvedTextChanges.ts';
 
 /* ---------- structure and content agree ---------- */
 
@@ -151,12 +151,16 @@ describe('French text matches the prototype word for word (plus approved changes
       continue;
     }
 
-    it(`${lesson.id}: same number of steps`, () => {
-      expect(content.steps).toHaveLength(prototype.steps.length);
+    // Steps added on purpose (not in the prototype) are left out of the comparison.
+    const addedStepNumbers = ADDED_STEPS.filter((added) => added.lessonId === lesson.id).map((added) => added.step);
+    const portedSteps = content.steps.filter((_, index) => !addedStepNumbers.includes(index + 1));
+
+    it(`${lesson.id}: same number of steps (besides added ones)`, () => {
+      expect(portedSteps).toHaveLength(prototype.steps.length);
     });
 
     prototype.steps.forEach((originalStep, index) => {
-      const step = content.steps[index];
+      const step = portedSteps[index];
       const prototypeStep = withApprovedChanges(lesson.id, index + 1, originalStep);
 
       it(`${lesson.id} step ${index + 1}: same title, body, try and keep`, () => {
