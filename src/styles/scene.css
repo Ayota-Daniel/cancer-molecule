@@ -71,19 +71,36 @@ svg text {
   font-family: Outfit, system-ui, sans-serif;
 }
 
+/*
+ * Labels inside scene drawings. Their size is in drawing units, so on a phone the
+ * whole drawing (and its labels) shrinks to about half. --label-boost makes the
+ * labels bigger again on narrow screens (see layout.css); it is 1 elsewhere.
+ * Use labelSize() (src/scenes/shared/labelSize.ts) for sizes written in a scene.
+ */
 .lbl {
-  font: 600 13px Outfit, sans-serif;
+  font-family: Outfit, sans-serif;
+  font-weight: 600;
+  font-size: calc(13px * var(--label-boost, 1));
   fill: var(--mut);
 }
 
 .lbl2 {
-  font: 700 15px Outfit, sans-serif;
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  font-size: calc(15px * var(--label-boost, 1));
   fill: var(--ink);
 }
 
 .big {
-  font: 700 22px Outfit, sans-serif;
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  font-size: calc(22px * var(--label-boost, 1));
   fill: var(--ink);
+}
+
+/* Letters drawn inside a shape (a base, a codon slice…) keep their size: bigger, they would overflow it. */
+.keep-size {
+  --label-boost: 1;
 }
 
 .figs {
@@ -126,4 +143,37 @@ svg text {
   display: block;
   width: 100% !important;
   height: 100% !important;
+}
+
+/*
+ * Simplified layouts on phones: a scene can move some of its labels out of the
+ * drawing (where they would be too small or would collide) into plain text below it.
+ */
+.only-phone {
+  display: none;
+}
+
+.phone-legend {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.phone-legend p {
+  margin: 0;
+}
+
+.phone-legend .phone-legend-title {
+  font: 700 18px Outfit, sans-serif;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .only-wide {
+    display: none;
+  }
+
+  .only-phone {
+    display: block;
+  }
 }

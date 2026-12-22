@@ -5,6 +5,8 @@ import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
 import { useCourseLocation } from '../../../engine/CourseLocation.tsx';
 import { stepPath } from '../../../engine/paths.ts';
+import { labelSize } from '../../shared/labelSize.ts';
+import './MapScene.css';
 
 /* Lesson 1, step 5: map of the chapter. Each stop links to its lesson. */
 
@@ -67,7 +69,7 @@ export function MapScene({ active, stepKey, labels }: SceneProps<object, MapLabe
 
   return (
     <div ref={rootRef}>
-      <svg viewBox="0 0 640 330" role="img" aria-label={labels.ariaLabel}>
+      <svg viewBox="0 0 640 330" role="group" aria-label={labels.ariaLabel}>
         <path
           ref={pathRef}
           d={PATH_D}
@@ -87,15 +89,14 @@ export function MapScene({ active, stepKey, labels }: SceneProps<object, MapLabe
               style={{ cursor: 'pointer' }}
               tabIndex={0}
               role="link"
-              aria-label={labels.stops[index]}
               onClick={() => openLesson(lessonId)}
               onKeyDown={(event) => handleKeyDown(event, lessonId)}
             >
               <circle cx={x} cy={y} r="26" fill="var(--pan2)" stroke="var(--co)" strokeWidth="4" />
-              <text x={x} y={y + 6} textAnchor="middle" className="big" style={{ fontSize: 18 }}>
+              <text x={x} y={y + 6} textAnchor="middle" className="big" style={{ fontSize: labelSize(18) }}>
                 {index + 2}
               </text>
-              <text x={x} y={labelY} textAnchor="middle" className="lbl2" style={{ fontSize: 14 }}>
+              <text x={x} y={labelY} textAnchor="middle" className="lbl2 map-stop-name" style={{ fontSize: labelSize(14) }}>
                 {labels.stops[index]}
               </text>
             </g>

@@ -170,7 +170,9 @@ export function KrasLabScene({ active, stepKey, labels }: SceneProps<object, Kra
         <b ref={nameRef} className="f" style={{ fontSize: 'clamp(30px,4vw,42px)', color: verdict.locked || verdict.stop ? 'var(--acc)' : 'var(--ok)' }}>
           {verdict.name}
         </b>
-        <span style={{ fontSize: 16 }}>{verdict.message}</span>
+        <span style={{ fontSize: 16 }} aria-live="polite">
+          {verdict.message}
+        </span>
       </div>
 
       <span

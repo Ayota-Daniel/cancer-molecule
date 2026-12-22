@@ -14,4 +14,7 @@ export const uiEn: UiStrings = {
   stepSourcesLabel: 'Sources for this step:',
   pendingLesson: 'This lesson is being ported from the prototype.',
   noWebGl: '3D cannot be shown on this device.',
+  sceneRegion: 'Scene',
+  rotate3d: '3D view. Use the arrow keys to rotate it.',
+  codonWheelHint: 'Codon wheel. Arrow keys to change codon, Enter to translate it.',
 };

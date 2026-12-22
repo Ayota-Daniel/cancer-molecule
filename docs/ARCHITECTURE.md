@@ -91,6 +91,13 @@ The 3D scenes are loaded lazily (`src/scenes/lazy3d.ts`): three.js (about 140 KB
 - `buildChain` (`src/three/chain.ts`) draws a protein as 30 beads with three shapes (stretched, helix, globule); `morph(shape, bag)` moves the beads through the scene's bag and the links follow on every frame. `FoldScene` builds it once per viewer.
 - Scenes that must update the page before animating it (puzzle pieces, quiz cards, mutation lab) call `flushSync` **only after a click**: React forbids it while it runs effects, so on entering a step they use a plain state update.
 
+### Phones, real proteins, accessibility (phase 4)
+
+- **Phone readability.** A drawing 640 units wide is shown about 300 px wide on a 360 px phone, so its labels shrank to 5–7 px. Under 560 px, `--label-boost` (1.6, on `.stage svg` only) multiplies the label classes and `labelSize()`; letters inside a shape keep their size (`keep-size`); where enlarged labels would collide or be cut, a scene shows them below the drawing instead (`only-wide` / `only-phone`). `scripts/measure-labels.mjs` measures every label of every step at a given width.
+- **Real proteins.** `ProteinViewer` (`src/protein/`) wraps one 3Dmol.js viewer, like `Viewer3D` wraps three.js: created on mount, structure loaded from `public/pdb/`, spinning only while visible, disposed with its WebGL context on unmount. 3Dmol.js loads lazily with the scene that needs it.
+- **Keyboard.** 3D views are focusable and turn with the arrow keys; the codon wheel has one tab stop and arrow keys go round it. A scene element that uses the arrows calls `preventDefault()`, and `useArrowKeys` then leaves the step alone.
+- **Screen readers.** The stage is a labelled region (no longer a live region announcing counters); a hidden live region announces each step; scene messages are live regions; drawings with clickable parts are `role="group"`, not `role="img"`.
+
 ## 6. Step text
 
 `StepText` renders the title, the Markdown body, the "À toi de jouer" and "À retenir" boxes and the step's sources.
@@ -113,4 +120,4 @@ They colour the step dots (`seen`) and mark finished lessons in the lesson bar (
 ## 9. Tests
 
 - `npm test` (Vitest): genetic code and mutation classification, Markdown, route resolution and next/previous, content consistency and verbatim French text.
-- `npm run test:e2e` (Playwright, production build): every step of every lesson, reached with "Suivant" and by direct URL, at 1280 px and 360 px wide. It fails on any console error, uncaught exception or element sticking out horizontally. It also tests arrow keys and redirects, checks that every 3D step really draws a canvas, and that switching 12 times between 3D lessons never exceeds the browser's WebGL context limit.
+- `npm run test:e2e` (Playwright, production build): every step of every lesson, reached with "Suivant" and by direct URL, at 1280 px and 360 px wide. It fails on any console error, uncaught exception or element sticking out horizontally. It also tests arrow keys and redirects, checks that every 3D step really draws a canvas, and that switching 12 times between 3D lessons never exceeds the browser's WebGL context limit. Since phase 4 it also runs axe (WCAG 2.1 A/AA) on every step, a keyboard test, and a walk through every step with reduced motion; `npm run test:e2e:dev` runs it against the development server.

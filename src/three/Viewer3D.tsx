@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { getUi } from '../i18n/ui.ts';
 import { useCourseLocation } from '../engine/CourseLocation.tsx';
-import { createViewer, isWebGlAvailable, type Viewer, type ViewerHandle } from './viewer.ts';
+import { createViewer, type Viewer, type ViewerHandle } from './viewer.ts';
+import { isWebGlAvailable } from './webgl.ts';
 
 interface Viewer3DProps {
   /* The render loop runs only while the scene is on screen. */
@@ -64,5 +65,38 @@ export function Viewer3D({ active, handleRef, autoRotate = true }: Viewer3DProps
     );
   }
 
-  return <div ref={hostRef} className="v3d" />;
+  // Keyboard: the arrows turn the model (and do not change step: preventDefault).
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
+    const handle = handleRef.current;
+    if (handle === null) {
+      return;
+    }
+    const turn = KEYBOARD_TURN[event.key];
+    if (turn === undefined) {
+      return;
+    }
+    handle.root.rotation.x += turn.x;
+    handle.root.rotation.y += turn.y;
+    event.preventDefault();
+  }
+
+  return (
+    <div
+      ref={hostRef}
+      className="v3d"
+      tabIndex={0}
+      role="img"
+      aria-label={getUi(locale).rotate3d}
+      onKeyDown={handleKeyDown}
+    />
+  );
 }
+
+/* One key press turns the model by 15°. */
+const STEP = Math.PI / 12;
+const KEYBOARD_TURN: Record<string, { x: number; y: number }> = {
+  ArrowLeft: { x: 0, y: -STEP },
+  ArrowRight: { x: 0, y: STEP },
+  ArrowUp: { x: -STEP, y: 0 },
+  ArrowDown: { x: STEP, y: 0 },
+};

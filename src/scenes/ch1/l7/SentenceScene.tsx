@@ -189,7 +189,7 @@ export function SentenceScene({ active, stepKey, labels }: SceneProps<object, Se
           </button>
         ))}
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

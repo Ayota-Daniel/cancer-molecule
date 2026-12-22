@@ -1,0 +1,16 @@
+/* Phones: neighbouring stop names would touch at full boost. */
+@media (max-width: 560px) {
+  .map-stop-name {
+    --label-boost: 1.35;
+  }
+}
+
+/* Keyboard focus on a stop of the map. */
+.map-stop:focus-visible {
+  outline: none;
+}
+
+.map-stop:focus-visible circle {
+  stroke: var(--acc);
+  stroke-width: 6px;
+}

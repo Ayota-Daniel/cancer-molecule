@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
+import { labelSize } from '../../shared/labelSize.ts';
 
 /*
  * Lesson 3, step 1: a cell fills with water up to 70 %, then the families of
@@ -89,14 +90,14 @@ export function CellWaterScene({ active, stepKey, labels }: SceneProps<object, C
           <path ref={waveRef} fill="var(--water)" />
         </g>
         <circle cx="190" cy="170" r="140" fill="none" stroke="#d98aa8" strokeWidth="6" />
-        <text x="190" y="186" textAnchor="middle" className="big" style={{ fontSize: 44 }}>
+        <text x="190" y="186" textAnchor="middle" className="big" style={{ fontSize: labelSize(44) }}>
           {labels.percent(percent)}
         </text>
         <text x="190" y="218" textAnchor="middle" className="lbl2">
           {labels.ofWater}
         </text>
 
-        <g ref={familiesRef}>
+        <g ref={familiesRef} className="only-wide">
           {labels.families.map((name, index) => (
             <g key={index}>
               <circle cx="390" cy={70 + index * 52} r="14" fill={FAMILY_COLORS[index]} />
@@ -106,10 +107,22 @@ export function CellWaterScene({ active, stepKey, labels }: SceneProps<object, C
             </g>
           ))}
         </g>
-        <text x="390" y="34" className="lbl">
+        <text x="390" y="34" className="lbl only-wide">
           {labels.remainderTitle}
         </text>
       </svg>
+
+      {/* Phones: the longest family name would be cut by the right edge, so the list moves below. */}
+      <div className="only-phone phone-legend">
+        <p>{labels.remainderTitle}</p>
+        <p style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px' }}>
+          {labels.families.map((name, index) => (
+            <span key={name} style={{ whiteSpace: 'nowrap' }}>
+              <span style={{ color: FAMILY_COLORS[index] }}>●</span> {name}
+            </span>
+          ))}
+        </p>
+      </div>
 
       <div className="ctl">
         <button type="button" className="btn pri" onClick={() => controlsRef.current?.play()}>

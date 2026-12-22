@@ -116,6 +116,10 @@ export function EnzymeScene({ active, stepKey, labels }: SceneProps<object, Enzy
           {message}
         </text>
       </svg>
+      {/* The message above is drawn inside the image; this copy is for screen readers. */}
+      <p className="sr-only" aria-live="polite">
+        {message}
+      </p>
 
       <div className="ctl">
         <button

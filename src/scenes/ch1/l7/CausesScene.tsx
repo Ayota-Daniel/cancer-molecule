@@ -208,7 +208,7 @@ export function CausesScene({ active, stepKey, labels }: SceneProps<object, Caus
           </button>
         ))}
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

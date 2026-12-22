@@ -123,7 +123,7 @@ export function HitsScene({ active, stepKey, labels }: SceneProps<object, HitsLa
           {labels.withInherited}
         </button>
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

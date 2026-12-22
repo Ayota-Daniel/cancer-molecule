@@ -1,0 +1,7 @@
+/* Phones: "chromosome 12", centred under the chromosome, would be cut by the left edge once enlarged. */
+@media (max-width: 560px) {
+  .gene-chromosome-label {
+    text-anchor: start;
+    transform: translateX(-55px);
+  }
+}

@@ -158,6 +158,20 @@ export const SOURCES = {
     label: { fr: 'National Cancer Institute (2021) — autorisation du sotorasib pour KRAS G12C' },
     url: 'https://www.cancer.gov/news-events/cancer-currents-blog/2021/fda-sotorasib-lung-cancer-kras',
   },
+
+  /* Added in phase 4, for the real KRAS structures. */
+  'rcsb-4obe': {
+    label: { fr: 'RCSB PDB 4OBE — KRAS humain avec son GDP (rayons X, 2014)' },
+    url: 'https://www.rcsb.org/structure/4OBE',
+  },
+  'rcsb-6oim': {
+    label: { fr: 'RCSB PDB 6OIM — KRAS G12C lié de façon covalente à AMG 510 (sotorasib)' },
+    url: 'https://www.rcsb.org/structure/6OIM',
+  },
+  'canon-2019-amg510': {
+    label: { fr: 'Canon et al. (2019), Nature — AMG 510, inhibiteur covalent de KRAS G12C (PubMed)' },
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31666701/',
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof SOURCES;

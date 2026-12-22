@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
@@ -11,6 +11,9 @@ import {
   type CodonMeaning,
 } from '../../../genetics/geneticCode.ts';
 import { BASE_COLOR } from '../../shared/colors.ts';
+import { getUi } from '../../../i18n/ui.ts';
+import { useCourseLocation } from '../../../engine/CourseLocation.tsx';
+import { labelSize } from '../../shared/labelSize.ts';
 import './CodonWheelScene.css';
 
 /*
@@ -89,6 +92,10 @@ export function CodonWheelScene({ active, stepKey, labels }: SceneProps<object, 
   const ringsRef = useRef<SVGGElement>(null);
   const controlsRef = useRef<WheelControls | null>(null);
   const [codon, setCodon] = useState<string | null>(null);
+  const sliceRefs = useRef<Array<SVGPathElement | null>>([]);
+  // Keyboard: one tab stop on the third ring; the arrows move it around the ring.
+  const [focusIndex, setFocusIndex] = useState(0);
+  const { locale } = useCourseLocation();
 
   useSceneBag(rootRef, active, stepKey, (bag) => {
     function pick(next: string): void {
@@ -125,9 +132,29 @@ export function CodonWheelScene({ active, stepKey, labels }: SceneProps<object, 
     };
   });
 
+  function moveFocus(index: number): void {
+    const wrapped = (index + ALL_CODONS.length) % ALL_CODONS.length;
+    setFocusIndex(wrapped);
+    sliceRefs.current[wrapped]?.focus();
+  }
+
+  /* Arrows go round the ring (and do not change step: preventDefault); Enter or Space translates. */
+  function handleSliceKey(event: KeyboardEvent<SVGPathElement>, index: number): void {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      moveFocus(index + 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      moveFocus(index - 1);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      controlsRef.current?.pick(ALL_CODONS[index]);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  }
+
   return (
     <div ref={rootRef} className="codon-wheel">
-      <svg viewBox="0 0 400 400" role="img" aria-label={labels.ariaLabel}>
+      <svg viewBox="0 0 400 400" role="group" aria-label={`${labels.ariaLabel}. ${getUi(locale).codonWheelHint}`}>
         <g ref={ringsRef}>
           {ORDER.map((first, i) => (
             <Slice key={first} prefix={first} ring={1} index={i} count={4} selected={codon} />
@@ -145,7 +172,12 @@ export function CodonWheelScene({ active, stepKey, labels }: SceneProps<object, 
               index={index}
               count={64}
               selected={codon}
+              focusable={index === focusIndex}
+              sliceRef={(element) => {
+                sliceRefs.current[index] = element;
+              }}
               onPick={() => controlsRef.current?.pick(full)}
+              onKeyDown={(event) => handleSliceKey(event, index)}
             />
           ))}
         </g>
@@ -185,11 +217,15 @@ interface SliceProps {
   index: number;
   count: number;
   selected: string | null;
+  /* Third ring only: the slices are buttons, reachable with the keyboard. */
+  focusable?: boolean;
+  sliceRef?: (element: SVGPathElement | null) => void;
   onPick?: () => void;
+  onKeyDown?: (event: KeyboardEvent<SVGPathElement>) => void;
 }
 
 /* One coloured slice of the three inner rings; highlighted when it starts the selected codon. */
-function Slice({ prefix, ring, index, count, selected, onPick }: SliceProps) {
+function Slice({ prefix, ring, index, count, selected, focusable, sliceRef, onPick, onKeyDown }: SliceProps) {
   const [inner, outer] = RING_RADII[ring];
   const base = prefix[prefix.length - 1] as Base;
   const isOn = selected !== null && selected.startsWith(prefix);
@@ -204,6 +240,13 @@ function Slice({ prefix, ring, index, count, selected, onPick }: SliceProps) {
       strokeWidth={isOn ? 3 : normalStroke}
       style={{ opacity: isOn ? 1 : undefined, cursor: onPick ? 'pointer' : undefined }}
       onClick={onPick}
+      ref={sliceRef}
+      className={onPick ? 'codon-slice' : undefined}
+      role={onPick ? 'button' : undefined}
+      aria-label={onPick ? prefix : undefined}
+      aria-pressed={onPick ? selected === prefix : undefined}
+      tabIndex={onPick ? (focusable ? 0 : -1) : undefined}
+      onKeyDown={onKeyDown}
     />
   );
 }
@@ -214,7 +257,7 @@ function RingLetters() {
   for (let i = 0; i < 4; i++) {
     const first = labelPosition(26, angle(i + 0.5, 4));
     letters.push(
-      <text key={`1-${i}`} {...first} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: 18 }}>
+      <text key={`1-${i}`} {...first} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: labelSize(18) }}>
         {ORDER[i]}
       </text>,
     );
@@ -222,7 +265,7 @@ function RingLetters() {
       const k = i * 4 + j;
       const second = labelPosition(69, angle(k + 0.5, 16));
       letters.push(
-        <text key={`2-${k}`} {...second} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: 14 }}>
+        <text key={`2-${k}`} {...second} textAnchor="middle" className="lbl2" style={{ fill: '#fff', fontSize: labelSize(14) }}>
           {ORDER[j]}
         </text>,
       );
@@ -234,7 +277,7 @@ function RingLetters() {
             key={`3-${n}`}
             {...third}
             textAnchor="middle"
-            className="lbl"
+            className="lbl keep-size"
             style={{ fill: '#fff', fontSize: 10, pointerEvents: 'none' }}
           >
             {ORDER[m]}

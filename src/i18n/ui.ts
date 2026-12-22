@@ -17,6 +17,9 @@ export interface UiStrings {
   stepSourcesLabel: string;
   pendingLesson: string;
   noWebGl: string;
+  sceneRegion: string;
+  rotate3d: string;
+  codonWheelHint: string;
 }
 
 const UI: Record<Locale, UiStrings> = {

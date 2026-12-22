@@ -1,0 +1,7 @@
+/* Phones: "Divise-toi !", centred in the nucleus, would be cut by the right edge once enlarged. */
+@media (max-width: 560px) {
+  .relay-divide {
+    text-anchor: end;
+    transform: translateX(36px);
+  }
+}

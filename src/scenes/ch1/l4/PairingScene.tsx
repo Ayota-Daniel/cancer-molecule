@@ -240,7 +240,7 @@ export function PairingScene({ active, stepKey, labels }: SceneProps<object, Pai
           {labels.solution}
         </button>
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

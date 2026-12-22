@@ -1,7 +1,7 @@
 # Project state
 
 Memory of the project. Read at the start of every session; update at the end of every phase.
-Last update: 2026-12-20, end of phase 3 (branch `phase-3-lessons-5-8`, started from `phase-2-lessons-2-4`; phases 1 and 2 are not merged yet).
+Last update: 2026-12-21, end of phase 4 (branch `phase-4-polish`, from `main`; phases 1–3 are merged into `main` and pushed to GitHub).
 
 ## DECIDED
 
@@ -25,6 +25,11 @@ Last update: 2026-12-20, end of phase 3 (branch `phase-3-lessons-5-8`, started f
 - **Per-step sources line** under the step text, in addition to the footer list.
 - **Prototype behaviours kept on purpose:** "Previous" from a lesson's first step goes to the *first* step of the previous lesson; the stage has `aria-live="polite"`.
 
+- **Phone readability (phase 4):** labels 1.6× bigger in drawings under 560 px; simplified layouts (labels below the drawing) only where they would collide or be cut. Desktop unchanged.
+- **Protein viewer: 3Dmol.js** (BSD-3), lazy-loaded; NGL and Mol* rejected (heavier, harder to read). PDB files bundled in `public/pdb`, trimmed by `scripts/trim-pdb.mjs`.
+- **Steps added on purpose** are listed in `ADDED_STEPS`; their text is new (not from the prototype) and needs the owner's approval.
+- **Lesson 7, step 7 "KRAS en vrai"**: text approved as is by the owner (2026-12-21).
+
 ## IMPLEMENTED
 
 - Phase 1: scaffold, styles, step engine, lesson 1, Vitest, Playwright smoke test, `vercel.json`, docs.
@@ -45,8 +50,15 @@ Last update: 2026-12-20, end of phase 3 (branch `phase-3-lessons-5-8`, started f
   - 9 more verified sources for lessons 5–8; ClinVar and Frontiers 2019 now cited by the KRAS lab.
   - Small fixes of prototype defects (invisible to the learner except the first two): exon labels and tRNA letters get their intended `lbl2` style (a duplicated `class` attribute dropped it); repair enzymes no longer pile up when the repair step is re-entered; the enzyme pocket resets with its button; the codon of the effects scene resets on each visit, as in the prototype.
 
+- Phase 4:
+  - Phone readability: `--label-boost`, `labelSize()`, `keep-size`, `only-wide` / `only-phone`; phone layouts for the Bohr atom, DNA melting, gene structure, cell composition; less boost for map and recap names; re-anchored "Divise-toi !" and "chromosome 12"; zoom pill fits its text. `docs/phone-before-after.png` shows 12 scenes before/after.
+  - Real KRAS: `ProteinViewer`, PDB 4OBE (KRAS–GDP) and 6OIM (KRAS G12C + sotorasib), new lesson 7 step 7 "KRAS en vrai : la protéine en 3D" (new text, approved by the owner on 2026-12-21), sources RCSB 4OBE, RCSB 6OIM, Canon et al. 2019.
+  - Accessibility: keyboard for 3D views and the codon wheel, arrow keys owned by focused scene elements, step announcements, live scene messages, group roles, reduced-motion fix in the recap.
+  - Tests: axe on every step, keyboard test, reduced-motion walk, `test:e2e:dev`.
+
 ## VERIFIED
 
+- Phase 4: `npm run build`, `npm test` (157) pass; `npm run test:e2e` 13 passed (desktop, phone, reduced-motion walk, axe on every step: 0 violations, keyboard test) and the same 13 against the dev server. Phone labels measured on every step at 360 px: free labels 9.8–11.3 px (were 5–7 px); map and recap names 8.8–8.9 px; letters inside shapes unchanged on purpose. Desktop label sizes checked unchanged (13/15 px). PDB IDs checked with the RCSB API (titles, ligands; residue 12 = Gly in 4OBE, Cys in 6OIM; Cys12–drug 1.8 Å, Gly12–GDP 3.2 Å computed from the files). KRAS step captured on desktop and phone with both structures, no console error.
 - Phase 3: `npm run build` passes; `npm test` 157 tests pass (verbatim French text of all 8 lessons included); `npm run test:e2e` 10/10 on desktop and phone over all 44 steps. Every lesson 5–8 scene captured with Playwright, no console error (a dev-only `flushSync` error in the KRAS lab was found this way and fixed). Lesson 7 interactions and the full quiz played by script (insertion, nonsense, G12D, G12V cells growing, silent reset, repair broken, inherited timeline, 11/12 final score, restart). Prototype vs port captures of 7 key scenes: identical.
 - `npm run build` passes. First load 140.6 KB gzipped; three.js chunk 140.7 KB, loaded on the first 3D step (before lazy loading: 286.5 KB).
 - `npm test`: 132 tests pass, including the verbatim French text of lessons 1–4 against the prototype and the molecule coordinates against `mols.js`.
@@ -105,15 +117,16 @@ All listed in `src/content/approvedTextChanges.ts` with their reasons; the verba
 6. Lesson 4, step 6: the replication caption now says errors are greatly exaggerated.
 7. Lesson 3, step 1: "les protéines (la part la plus importante)" is now sourced (Neurohr & Amon 2020: 60 % of a mammalian cell's dry mass); no text change.
 
-### Accessibility (phase 4)
+### Phase 4 — waiting for the owner
 
-- The stage's `aria-live="polite"` announces fast-changing counters (tissue, replication).
-- Map stops are `<g role="link">`; the pairing pieces, the 3D molecules and the oil/water particles have no keyboard interaction beyond their buttons; scenes have no text alternative beyond their `aria-label`.
-- The temperature slider's accessible name is "Température :" without the value.
+- ~~Draft text to approve~~ **Approved as is by the owner on 2026-12-21:** lesson 7, step 7 "KRAS en vrai : la protéine en 3D" (body, À toi de jouer, À retenir, scene notes and caption). Written in phase 4, not from the prototype. Claims checked: Gly12 within 0.32 nm of GDP and Cys12 bound to the drug (computed from the PDB files), covalent inhibitor of the G12C cysteine (Canon et al. 2019 abstract), "KRAS tient un GDP" in 6OIM (ligands listed by RCSB). Not claimed: "the drug locks KRAS OFF" (no source read says it in those words).
+- Per-scene text descriptions for screen readers (one sentence per scene, new prose) are not written: scenes have their `aria-label` and their live messages. Proposal for later if wanted.
+- Phone legends replace the slide-in animation of the cell-composition list on phones (static list).
+- On phones, the transcription scene's "brin codant" label can be crossed by the curling RNA for a moment (as in the prototype, more visible with bigger labels).
 
 ### Other
 
-- Not merged: `phase-1-engine`, `phase-2-lessons-2-4` and `phase-3-lessons-5-8` wait for the owner's review (merge in that order).
+- Merged into `main` and pushed: phases 1–3. Phase 4 is on `phase-4-polish`, for a pull request.
 - The brief says chapter 1 has 45 steps; the prototype has 44 (5 + 6 + 6 + 6 + 6 + 6 + 7 + 2), and the port follows the prototype.
 - The smoke test runs the production build, where React does not report dev-only mistakes (such as `flushSync` during an effect). Proposal: also run it once against the dev server in phase 4. No GitHub remote, so no pull request. Not deployed to Vercel.
 - The keyboard test waits 200 ms after the first render (React attaches the listener just after it).

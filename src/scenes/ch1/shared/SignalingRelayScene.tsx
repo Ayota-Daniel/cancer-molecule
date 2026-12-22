@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { SceneProps } from '../../../course/types.ts';
+import './SignalingRelayScene.css';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
 
@@ -247,7 +248,7 @@ export function SignalingRelayScene({ active, stepKey, mode, labels }: SceneProp
         <text x="600" y="160" textAnchor="middle" className="lbl2">
           {labels.nucleus}
         </text>
-        <text ref={divideRef} x="600" y="185" textAnchor="middle" className="lbl2" style={{ fill: 'var(--acc)' }}>
+        <text ref={divideRef} x="600" y="185" textAnchor="middle" className="lbl2 relay-divide" style={{ fill: 'var(--acc)' }}>
           {showDivide ? labels.divide : ''}
         </text>
         <circle ref={pulseRef} r="9" fill="#f2c200" opacity="0" />
@@ -275,7 +276,7 @@ export function SignalingRelayScene({ active, stepKey, mode, labels }: SceneProp
           <span>{labels.krasState}</span>
         </div>
       </div>
-      <p className="msg">{message}</p>
+      <p className="msg" aria-live="polite">{message}</p>
     </div>
   );
 }

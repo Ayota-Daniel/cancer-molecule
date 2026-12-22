@@ -2,6 +2,8 @@ import { useRef, type ReactNode } from 'react';
 import type { SceneProps } from '../../../course/types.ts';
 import { useSceneBag } from '../../../animation/useSceneBag.ts';
 import { reduceMotion } from '../../../animation/reducedMotion.ts';
+import { labelSize } from '../../shared/labelSize.ts';
+import './RecapScene.css';
 
 /* Lesson 8, step 1: the whole chain in one picture, from atoms to the cell, with a pulse running along it. */
 
@@ -65,8 +67,8 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
   useSceneBag(rootRef, active, stepKey, (bag) => {
     function play(): void {
       bag.kill();
-      bag
-        .timeline()
+      const timeline = bag.timeline();
+      timeline
         .fromTo(
           pathRef.current,
           { attr: { 'stroke-dasharray': `${PATH_LENGTH} ${PATH_LENGTH}` }, strokeDashoffset: PATH_LENGTH },
@@ -77,9 +79,12 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
           { scale: 0, transformOrigin: '50% 30%' },
           { scale: 1, stagger: 0.37, duration: 0.5, ease: 'back.out(2.5)' },
           0,
-        )
-        .set(pulseRef.current, { opacity: 1, attr: { cx: 60 } })
-        .to(pulseRef.current, { attr: { cx: 580 }, duration: 2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.6 });
+        );
+      if (!reduceMotion) {
+        timeline
+          .set(pulseRef.current, { opacity: 1, attr: { cx: 60 } })
+          .to(pulseRef.current, { attr: { cx: 580 }, duration: 2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.6 });
+      }
     }
 
     controlsRef.current = { play };
@@ -99,10 +104,16 @@ export function RecapScene({ active, stepKey, labels }: SceneProps<object, Recap
             <g key={stage.name}>
               <circle cx={stageX(index)} cy="120" r="38" fill="var(--pan2)" stroke="var(--co)" strokeWidth="3" />
               <g transform={`translate(${stageX(index)} 120)`}>{ICONS[index]}</g>
-              <text x={stageX(index)} y="186" textAnchor="middle" className="lbl2">
+              <text x={stageX(index)} y="186" textAnchor="middle" className="lbl2 recap-name">
                 {stage.name}
               </text>
-              <text x={stageX(index)} y={index % 2 === 1 ? 230 : 208} textAnchor="middle" className="lbl" style={{ fontSize: 12 }}>
+              <text
+                x={stageX(index)}
+                y={index % 2 === 1 ? 230 : 208}
+                textAnchor="middle"
+                className="lbl only-wide"
+                style={{ fontSize: labelSize(12) }}
+              >
                 {stage.detail}
               </text>
             </g>

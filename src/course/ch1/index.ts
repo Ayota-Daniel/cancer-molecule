@@ -57,6 +57,9 @@ export const chapter1: ChapterDefinition = {
     'openstax-enzymes',
     'nci-brca',
     'nci-sotorasib-2021',
+    'rcsb-4obe',
+    'rcsb-6oim',
+    'canon-2019-amg510',
   ],
   content: {
     fr: chapter1Fr,
